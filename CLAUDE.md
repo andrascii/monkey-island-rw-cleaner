@@ -262,3 +262,7 @@ Required safety features:
 
 If there is any mismatch between PostgreSQL and Remnawave, do not delete automatically.
 Log the mismatch and skip the subscription.
+
+## Коммиты без подписи ИИ
+
+Коммиты и pull request'ы оформляй без указания, что их сделал ИИ (Claude, Codex или другой агент): никаких строк `Co-Authored-By: Claude …` / `Co-Authored-By: Codex …`, «Generated with Claude Code» и подобных подписей — ни в сообщении коммита, ни в описании PR, ни в авторе коммита.
