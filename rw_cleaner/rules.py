@@ -26,6 +26,7 @@ from common.account_deletion import REQUEST_STATUS_COMPLETED
 from common.account_deletion import REQUEST_STATUS_PENDING
 from common.autopay_chains import RECURRENT_CHAIN_MODELS
 from common.autopay_chains import autopay_exists_clause
+from common.autopay_chains import cashera_live_clause
 from common.free_tier import active_ban_query
 from common.free_tier import active_grace_query
 from common.models.db import CP_PAYMENT_STATUS_COMPLETED
@@ -35,6 +36,8 @@ from common.models.db import AccountDeletionRequest
 from common.models.db import PAW_PAYMENT_STATUS_COMPLETED
 from common.models.db import PAW_PAYMENT_STATUS_PARTIALLY_REFUNDED
 from common.models.db import PAW_PAYMENT_STATUS_REFUNDED
+from common.models.db import CasheraPayment
+from common.models.db import CasheraSubscription
 from common.models.db import CpPayment
 from common.models.db import EventLog
 from common.models.db import PawPayment
@@ -113,6 +116,8 @@ PAYMENT_FACT_MODELS = (
     WebsitePaymentAttempt,
     CpPayment,
     PawPayment,
+    CasheraPayment,
+    CasheraSubscription,
     EventLog,
     *RECURRENT_CHAIN_MODELS,
 )
@@ -254,6 +259,23 @@ def recent_payment_activity(
         ),
     ):
         return "recent_paw_payment"
+    # Незакрытый счёт, спорный статус и незавершённое начисление защищают
+    # пользователя независимо от давности последней активности.
+    if _exists(
+        session,
+        CasheraPayment.user_id == user_id,
+        or_(
+            CasheraPayment.created_at >= cutoff,
+            CasheraPayment.paid_at >= cutoff,
+            CasheraPayment.credited_at >= cutoff,
+            CasheraPayment.refunded_at >= cutoff,
+            CasheraPayment.status.not_in(("paid", "failed", "expired", "refunded", "chargeback", "cancelled")),
+            (CasheraPayment.status == "paid") & CasheraPayment.credited_at.is_(None),
+            (CasheraPayment.status == "paid") & CasheraPayment.refund_requested_at.is_not(None),
+            CasheraPayment.effects_pending.is_(True),
+        ),
+    ):
+        return "recent_cashera_payment"
     if _exists(
         session,
         WataInvoice.user_id == user_id,
@@ -321,7 +343,20 @@ def last_successful_payment(session: Session, user_id: int) -> Optional[datetime
         .where(PawPayment.user_id == user_id)
         .where(PawPayment.status.in_(PAID_PAW_STATUSES))
     ).scalar()
-    dates = [as_utc(v) for v in (last_yk, last_wata, last_cp, last_paw) if v is not None]
+    last_cashera = session.execute(
+        select(func.max(func.coalesce(
+            CasheraPayment.paid_at, CasheraPayment.credited_at, CasheraPayment.created_at,
+        )))
+        .where(CasheraPayment.user_id == user_id)
+        .where(or_(
+            CasheraPayment.status.in_(("paid", "refunded", "chargeback")),
+            CasheraPayment.credited_at.is_not(None),
+        ))
+    ).scalar()
+    dates = [
+        as_utc(v) for v in (last_yk, last_wata, last_cp, last_paw, last_cashera)
+        if v is not None
+    ]
     return max(dates) if dates else None
 
 
@@ -369,7 +404,10 @@ def load_db_facts(
         # нет таблицы цепочек = ошибка БД (удаления не будет), а не «цепочек
         # нет», как у common.autopay_chains.user_has_autopay.
         has_recurrent=bool(
-            session.execute(select(autopay_exists_clause(user_id))).scalar()
+            # Включаем и неподтверждённое соглашение, и запрос на отмену.
+            session.execute(select(or_(
+                autopay_exists_clause(user_id), cashera_live_clause(user_id)
+            ))).scalar()
         ),
         on_free=None if free is None else bool(free.on_free),
         free_switched_at=None if free is None else as_utc(free.switched_at),
