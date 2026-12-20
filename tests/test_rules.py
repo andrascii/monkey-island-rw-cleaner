@@ -707,11 +707,11 @@ def test_restored_ban_and_grace_do_not_block(session_factory):
 
 # Таблицы common, которые НЕ являются платёжными фактами пользователя:
 # tariff_payment_options — каталог способов оплаты тарифа, а не оплата.
-NOT_PAYMENT_FACT_TABLES = frozenset({"tariff_payment_options"})
+NOT_PAYMENT_FACT_TABLES = frozenset({"tariff_payment_options", "stars_tariffs"})
 
 
 def _looks_like_payment_table(name: str) -> bool:
-    return any(part in name for part in ("pay", "wata", "recurrent", "invoice"))
+    return any(part in name for part in ("pay", "wata", "recurrent", "invoice", "stars_"))
 
 
 def test_every_payment_table_is_a_fact():

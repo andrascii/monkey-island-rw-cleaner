@@ -42,6 +42,8 @@ from common.models.db import CpPayment
 from common.models.db import EventLog
 from common.models.db import PawPayment
 from common.models.db import FreeTierAccess
+from common.models.db import StarsCharge
+from common.models.db import StarsOrder
 from common.models.db import User
 from common.models.db import UserBlock
 from common.models.db import WataInvoice
@@ -118,6 +120,8 @@ PAYMENT_FACT_MODELS = (
     PawPayment,
     CasheraPayment,
     CasheraSubscription,
+    StarsOrder,
+    StarsCharge,
     EventLog,
     *RECURRENT_CHAIN_MODELS,
 )
@@ -227,6 +231,46 @@ def payment_schema_problems(session: Session) -> list[str]:
     return problems
 
 
+def stars_activity(session: Session, user_id: int, now: datetime, cutoff: datetime) -> str | None:
+    # Чистка обязана видеть историю даже после остановки продаж и смены бота.
+    if _exists(
+        session,
+        StarsOrder.user_id == user_id,
+        StarsOrder.id == StarsCharge.order_id,
+        or_(
+            StarsCharge.paid_at >= cutoff,
+            StarsCharge.credited_at >= cutoff,
+            StarsCharge.refunded_at >= cutoff,
+            StarsCharge.period_end > now,
+            StarsCharge.status.not_in(("paid", "refunded")),
+            (StarsCharge.status == "paid") & StarsCharge.credited_at.is_(None),
+            (StarsCharge.status == "refunded") & StarsCharge.refunded_at.is_(None),
+            StarsCharge.refund_requested_at.is_not(None) & StarsCharge.refunded_at.is_(None),
+            StarsCharge.effects_pending.is_(True),
+        ),
+    ):
+        return "recent_stars_payment"
+    if _exists(
+        session,
+        StarsOrder.user_id == user_id,
+        or_(StarsOrder.created_at >= cutoff, StarsOrder.expires_at > now, StarsOrder.paid_until > now),
+    ):
+        return "recent_stars_order"
+    return None
+
+
+def stars_subscription(user_id: int, now: datetime):
+    # Не зависим от переменных окружения платёжного сервиса. В том числе
+    # блокируем удаление при неподтверждённой отмене и pre-checkout.
+    return exists().where(
+        StarsOrder.user_id == user_id,
+        StarsOrder.recurring.is_(True),
+        StarsOrder.cancelled_at.is_(None),
+        or_(StarsOrder.first_charge.is_not(None),
+            StarsOrder.checkout_id.is_not(None) & (StarsOrder.expires_at > now)),
+    )
+
+
 def recent_payment_activity(
     session: Session, user_id: int, now: datetime, recent_days: int
 ) -> Optional[str]:
@@ -276,6 +320,9 @@ def recent_payment_activity(
         ),
     ):
         return "recent_cashera_payment"
+    stars = stars_activity(session, user_id, now, cutoff)
+    if stars:
+        return stars
     if _exists(
         session,
         WataInvoice.user_id == user_id,
@@ -353,8 +400,16 @@ def last_successful_payment(session: Session, user_id: int) -> Optional[datetime
             CasheraPayment.credited_at.is_not(None),
         ))
     ).scalar()
+    last_stars = session.execute(
+        select(func.max(StarsCharge.paid_at))
+        .join(StarsOrder, StarsOrder.id == StarsCharge.order_id)
+        .where(
+            StarsOrder.user_id == user_id,
+            or_(StarsCharge.status.in_(("paid", "refunded")), StarsCharge.credited_at.is_not(None)),
+        )
+    ).scalar()
     dates = [
-        as_utc(v) for v in (last_yk, last_wata, last_cp, last_paw, last_cashera)
+        as_utc(v) for v in (last_yk, last_wata, last_cp, last_paw, last_cashera, last_stars)
         if v is not None
     ]
     return max(dates) if dates else None
@@ -406,7 +461,7 @@ def load_db_facts(
         has_recurrent=bool(
             # Включаем и неподтверждённое соглашение, и запрос на отмену.
             session.execute(select(or_(
-                autopay_exists_clause(user_id), cashera_live_clause(user_id)
+                autopay_exists_clause(user_id), cashera_live_clause(user_id), stars_subscription(user_id, now)
             ))).scalar()
         ),
         on_free=None if free is None else bool(free.on_free),

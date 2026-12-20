@@ -407,3 +407,28 @@ def test_pg_fully_refunded_payer_is_paid_for_narrow_tiers(
         assert report[name]["reason"] == "tier_paid"
         assert report[name]["ever_paid"] == "yes"
     assert [a.username for a in archives(pg_sessions)] == ["never_paid"]
+
+def test_pg_stars_preserve_history_and_incomplete_delivery(pg_sessions):
+    from tests.test_stars import charge, order
+
+    with pg_sessions() as session:
+        uid = add_user(session, "buyer", expire_at=days_ago(120)).id
+        add_user(session, "other", expire_at=days_ago(120))
+        subscription = order(uid, recurring=True, cancel_requested_at=days_ago(40))
+        session.add(subscription)
+        session.flush()
+        item = charge("refunded", credited_at=days_ago(199),
+                      refunded_at=days_ago(190), effects_pending=True)
+        session.add(item)
+        session.commit()
+        facts = load_db_facts(session, snap("buyer"), NOW, 14)
+        control = load_db_facts(session, snap("other"), NOW, 14)
+        assert facts.ever_paid and facts.last_payment_at == days_ago(200)
+        assert facts.has_recurrent and facts.recent_payment == "recent_stars_payment"
+        assert not control.ever_paid and not control.has_recurrent and not control.recent_payment
+
+        item.effects_pending = False
+        subscription.cancelled_at = days_ago(30)
+        session.commit()
+        facts = load_db_facts(session, snap("buyer"), NOW, 14)
+        assert facts.ever_paid and not facts.has_recurrent and not facts.recent_payment
