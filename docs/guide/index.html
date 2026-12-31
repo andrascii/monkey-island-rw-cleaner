@@ -1,0 +1,1864 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Monkey Island · RW Cleaner · Инженерный Confluence и справочник кода</title>
+  <link rel="icon" type="image/svg+xml" href="assets/monkey.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <!-- Mobile header -->
+  <header class="mobile-bar">
+    <img src="assets/monkey.svg" alt="">
+    <b>Monkey Island · RW Cleaner</b>
+    <button type="button" id="open-rail">Оглавление</button>
+  </header>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <!-- ===================== LEFT NAVIGATION RAIL ===================== -->
+  <aside id="rail" aria-label="Навигация по справочнику">
+    <div class="rail-head">
+      <div class="brand">
+        <img src="assets/monkey.svg" alt="Monkey Island">
+        <div class="brand-title">
+          <b>Monkey Island</b>
+          <span>RW Cleaner <em class="brand-ver" id="stat-version">ab2c7e5</em></span>
+        </div>
+        <button type="button" id="close-rail" aria-label="Закрыть меню">✕</button>
+      </div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="search" id="nav-search" placeholder="Поиск по разделам или символу..." aria-label="Поиск по справочнику">
+        <kbd>/</kbd>
+      </div>
+
+      <div class="progress-mini">
+        <div class="progress-mini-row"><span>Прогресс погружения</span><strong id="progress-text">0%</strong></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+    </div>
+
+    <nav class="rail-scroll" id="nav-list">
+      <div class="nav-group">
+        <h3>Старт</h3>
+        <a class="nav-item" href="#p00" data-title="Обзор и карта сервиса" data-keys="старт обзор экосистема remnawave архив безопасность правила метрики">
+          <span class="num">00</span><span>Обзор и карта сервиса</span><span class="done-dot"></span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <h3>Часть I · Стек и ментальная модель</h3>
+        <a class="nav-item" href="#p01" data-title="Стек, паттерны и словарь C++ ↔ Python" data-keys="c++ qt linux python asyncio sqlalchemy grpc flock fsync wal dataclass блокировки">
+          <span class="num">01</span><span>Стек, паттерны и C++ ↔ Python</span><span class="done-dot"></span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <h3>Часть II · Архитектура и контракты</h3>
+        <a class="nav-item" href="#p02" data-title="Архитектура и карта каталогов" data-keys="архитектура схема слои каталоги файлы порядок чтения красные линии">
+          <span class="num">02</span><span>Архитектура и карта каталогов</span><span class="done-dot"></span>
+        </a>
+        <a class="nav-item" href="#p03" data-title="Модули и граф зависимостей" data-keys="модули граф зависимости импорты rw_cleaner proto root common">
+          <span class="num">03</span><span>Модули и граф зависимостей</span><span class="done-dot"></span>
+        </a>
+        <a class="nav-item" href="#p04" data-title="Контракты: gRPC, БД, WAL, CSV и Env" data-keys="grpc proto rwmanager streamusers deleteuser updateuser postgresql таблицы env cli state csv коды выхода">
+          <span class="num">04</span><span>Контракты: gRPC, БД, WAL и Env</span><span class="done-dot"></span>
+        </a>
+        <a class="nav-item" href="#p05" data-title="Сквозные потоки кода (6 Flows)" data-keys="потоки flows preflight expired free_inactive two-phase write-ahead uncertain clear-uncertain восстановление архива breakpoints">
+          <span class="num">05</span><span>Сквозные потоки кода (6 Flows)</span><span class="done-dot"></span>
+        </a>
+        <a class="nav-item" href="#p06" data-title="Эшелонированная защита и доменная логика" data-keys="защита retention dry-run stars cashera cloudpayments payanyway wata yookassa orphan owner_tagged расхождение идемпотентность логи">
+          <span class="num">06</span><span>Эшелонированная защита и логика</span><span class="done-dot"></span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <h3>Часть III · Рабочий цикл</h3>
+        <a class="nav-item" href="#p07" data-title="Локальный запуск, IDE и отладка" data-keys="локально venv vscode zed launch.json отладка логи csv диагностика makepb">
+          <span class="num">07</span><span>Локальный запуск, IDE и отладка</span><span class="done-dot"></span>
+        </a>
+        <a class="nav-item" href="#p08" data-title="Тестирование и проверки качества" data-keys="тесты pytest sqlite postgres ruff shellcheck fakerwms охранные контрактные тесты">
+          <span class="num">08</span><span>Тестирование и проверки качества</span><span class="done-dot"></span>
+        </a>
+        <a class="nav-item" href="#p09" data-title="Сборка, деплой и Runbook эксплуатации" data-keys="docker compose deploy.sh run.sh logs.sh выкатка откат runbook инциденты код 4 код 6">
+          <span class="num">09</span><span>Сборка, деплой и Runbook</span><span class="done-dot"></span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <h3>Часть IV · Практикум</h3>
+        <a class="nav-item" href="#p10" data-title="Маршрут погружения и задания" data-keys="практикум чеклист задания упражнения ветка learn подсказки">
+          <span class="num">10</span><span>Маршрут погружения и задания</span><span class="done-dot"></span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <h3>Часть V · Doxygen-справочник</h3>
+        <a class="nav-item" href="#p11" data-title="Диаграммы иерархий, сервисов и структур" data-keys="doxygen иерархии rwmanager servicer exception disabledstate диаграммы">
+          <span class="num">11</span><span>Диаграммы иерархий и сервисов</span><span class="done-dot"></span>
+        </a>
+        <a class="nav-item" href="#p12" data-title="Каталог символов (Doxygen) и обновление" data-keys="каталог классы функции методы proto env rebuild-docs extract_codebase">
+          <span class="num">12</span><span>Каталог символов и обновление</span><span class="done-dot"></span>
+        </a>
+      </div>
+
+      <div id="nav-empty" hidden></div>
+    </nav>
+
+    <div class="rail-foot">
+      <a class="rail-foot-link" href="#p12">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>Каталог символов (Doxygen)</span>
+      </a>
+      <div class="rail-foot-row">
+        <button type="button" class="rail-foot-link" id="open-cheatsheet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span>Шпаргалка</span>
+        </button>
+        <button type="button" class="rail-foot-link" id="theme-toggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span id="theme-label">Тёмная тема</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN READING STAGE ===================== -->
+  <main id="stage">
+    <div class="topbar">
+      <div class="crumb">
+        <span id="crumb-group">Старт</span>
+        <span>›</span>
+        <strong id="crumb-title">Обзор и карта сервиса</strong>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="mark-done-btn"></button>
+        <button type="button" class="btn icon-only" id="prev-btn" title="Предыдущий раздел ([)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="btn icon-only" id="next-btn" title="Следующий раздел (])">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="content-wrap">
+
+      <!-- ================================================================= -->
+      <!-- PAGE 00: OVERVIEW & SERVICE MAP                                   -->
+      <!-- ================================================================= -->
+      <article class="page" id="p00">
+        <div class="page-meta">
+          <span class="tag gold">Confluence · monkey-island-rw-cleaner</span>
+          <span class="tag danger">Единственный сервис с правом DeleteUser</span>
+          <span class="tag ok">Коммит: <span id="stat-commit">ab2c7e5 (2026-12-21)</span></span>
+        </div>
+        <h1 tabindex="-1">RW Cleaner — безопасная чистка подписок Remnawave</h1>
+        <p class="lead">
+          <code>monkey-island-rw-cleaner</code> — консервативный одноразовый CLI/Docker-инструмент (не демон), который
+          <strong>архивирует</strong> в PostgreSQL и удаляет из панели Remnawave (через gRPC-сервис RWMS) давно истёкшие
+          подписки (режим <code>expired</code>) и неактивные подписки бесплатного тарифа (режим <code>free_inactive</code>).
+          Удаление полностью <strong>обратимо</strong>: ссылка (<code>short_uuid</code>) и ключи (<code>vless_uuid</code>,
+          <code>trojan_password</code>, <code>ss_password</code>) сохраняются в <code>subscription_archives</code> до вызова <code>DeleteUser</code>.
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-val" id="stat-files">9</div>
+            <div class="kpi-lbl">Исходных файлов сервиса</div>
+            <div class="kpi-sub"><span id="stat-loc">4 669</span> LOC (3 715 в <code>rw_cleaner/</code>)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val" id="stat-classes">19</div>
+            <div class="kpi-lbl">Классов и структур</div>
+            <div class="kpi-sub"><span id="stat-functions">33</span> функций · <span id="stat-modules">3</span> модуля</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val" id="stat-py-test-cases">272</div>
+            <div class="kpi-lbl">Автотестов (SQLite + PG)</div>
+            <div class="kpi-sub"><span id="stat-py-test-files">16</span> тестовых файлов</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val" id="stat-common-files">13</div>
+            <div class="kpi-lbl">Общих модулей <code>common/</code></div>
+            <div class="kpi-sub">14 платёжных таблиц в fail-closed</div>
+          </div>
+        </div>
+
+        <h2>Место сервиса в экосистеме Monkey Island</h2>
+        <p>
+          Сервис разворачивается на <code>mi.fornex.app</code> (<code>/srv/monkey-island/rw-cleaner</code>) рядом с RWMS
+          (<code>network_mode: host</code>) и запускается поштучно через <code>./run.sh</code> (<code>docker compose run --rm</code>).
+          Он <strong>никогда не удаляет и не редактирует</strong> строки в <code>users</code> и смежных таблицах — единственная
+          таблица БД, в которую он пишет при <code>--execute</code>, — это <code>subscription_archives</code>.
+        </p>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 920 420" width="920" height="420" role="img" aria-label="Место rw-cleaner в экосистеме Monkey Island">
+            <defs>
+              <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--gold-deep)"/>
+              </marker>
+              <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--line-strong)"/>
+              </marker>
+              <marker id="arr-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--danger)"/>
+              </marker>
+              <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ok)"/>
+              </marker>
+            </defs>
+
+            <!-- Operator / Cron -->
+            <rect x="20" y="26" width="210" height="72" rx="10" fill="var(--surface-subtle)" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <text x="125" y="52" text-anchor="middle" font-size="13" font-weight="700" font-family="var(--font-display)" fill="var(--ink)">Оператор / run.sh</text>
+            <text x="125" y="71" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--muted)">dry-run по умолчанию</text>
+            <text x="125" y="86" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--warn)">ALLOW_EXECUTE=yes + --execute</text>
+
+            <!-- RW Cleaner Core -->
+            <rect x="305" y="18" width="280" height="92" rx="12" fill="var(--gold)" stroke="var(--gold-deep)" stroke-width="2.2"/>
+            <text x="445" y="46" text-anchor="middle" font-size="15" font-weight="700" font-family="var(--font-display)" fill="#171611">monkey-island-rw-cleaner</text>
+            <text x="445" y="66" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" fill="#4f3e00">mi.fornex.app · docker compose run --rm</text>
+            <text x="445" y="84" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="#4f3e00">expired | free_inactive · exit 0..6</text>
+            <text x="445" y="100" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="#171611">ЕДИНСТВЕННЫЙ с правом DeleteUser</text>
+
+            <!-- Local Persistent Volume -->
+            <rect x="665" y="22" width="235" height="84" rx="10" fill="var(--warn-bg)" stroke="var(--gold-deep)" stroke-width="1.5"/>
+            <text x="782" y="46" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-display)" fill="var(--ink)">Постоянный том хоста</text>
+            <text x="782" y="65" text-anchor="middle" font-size="10.8" font-family="var(--font-mono)" fill="var(--ink-2)">report/rw-cleaner-free-disabled.json</text>
+            <text x="782" y="80" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--muted)">WAL pending/uncertain + .lock (flock)</text>
+            <text x="782" y="95" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--muted)">report/*.csv · log/rw-cleaner.log</text>
+
+            <!-- PostgreSQL -->
+            <rect x="20" y="185" width="405" height="122" rx="11" fill="var(--info-bg)" stroke="var(--info)" stroke-width="1.6"/>
+            <text x="222" y="209" text-anchor="middle" font-size="13.5" font-weight="700" font-family="var(--font-display)" fill="var(--ink)">PostgreSQL (основная БД)</text>
+            <text x="34" y="230" font-size="10.2" font-family="var(--font-mono)" fill="var(--ink-2)">READ: users, system_settings, user_blocks, free_tier</text>
+            <text x="34" y="247" font-size="10.2" font-family="var(--font-mono)" fill="var(--ink-2)">READ: 14 PAYMENT_FACT_MODELS (YK/WATA/CP/PAW/Cash/Stars)</text>
+            <text x="34" y="264" font-size="10.2" font-family="var(--font-mono)" fill="var(--ink-2)">LOCK: pg_try_advisory_lock + users FOR UPDATE NOWAIT</text>
+            <text x="34" y="282" font-size="10.2" font-weight="700" font-family="var(--font-mono)" fill="var(--info)">WRITE (only): subscription_archives (build / aborted)</text>
+            <text x="34" y="298" font-size="10" font-family="var(--font-mono)" fill="var(--muted)">dry-run: postgresql_readonly=True (запись невозможна)</text>
+
+            <!-- RWMS & Remnawave -->
+            <rect x="470" y="185" width="215" height="114" rx="11" fill="var(--danger-bg)" stroke="var(--danger)" stroke-width="1.6"/>
+            <text x="577" y="209" text-anchor="middle" font-size="13.5" font-weight="700" font-family="var(--font-display)" fill="var(--ink)">RWMS (gRPC :50052)</text>
+            <text x="484" y="230" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">StreamUsers (cursor)</text>
+            <text x="484" y="247" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">GetUserByUsername (strict)</text>
+            <text x="484" y="264" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">UpdateUser (DISABLED|ACTIVE)</text>
+            <text x="484" y="282" font-size="10.5" font-weight="700" font-family="var(--font-mono)" fill="var(--danger)">DeleteUser (under lock)</text>
+
+            <rect x="725" y="185" width="175" height="114" rx="11" fill="var(--surface-subtle)" stroke="var(--line-strong)" stroke-width="1.6"/>
+            <text x="812" y="213" text-anchor="middle" font-size="13" font-weight="700" font-family="var(--font-display)" fill="var(--ink)">Remnawave Panel</text>
+            <text x="812" y="235" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--muted)">REST /api/users/stream</text>
+            <text x="812" y="254" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--muted)">Подписки, ключи, ноды</text>
+            <text x="812" y="278" text-anchor="middle" font-size="10.2" font-family="var(--font-mono)" fill="var(--warn)">S3 backup guard ≥70%</text>
+
+            <!-- Restore consumers -->
+            <rect x="20" y="344" width="880" height="62" rx="10" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.5"/>
+            <text x="460" y="367" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--font-display)" fill="var(--ok)">Восстановление (common/subscription_archive.py: open_archive_query → apply_archive → AddUser → mark_restored)</text>
+            <text x="460" y="389" text-anchor="middle" font-size="10.8" font-family="var(--font-mono)" fill="var(--ink-2)">vpn-bot (оплата/бонусы) · website (кабинет/free) · payment (webhook) · yk-recurrent (автоплатёж) · user-notify (heal)</text>
+
+            <!-- Arrows -->
+            <path d="M 230 62 L 303 62" fill="none" stroke="var(--gold-deep)" stroke-width="2" marker-end="url(#arr-gold)"/>
+            <path d="M 585 62 L 663 62" fill="none" stroke="var(--gold-deep)" stroke-width="1.8" marker-end="url(#arr-gold)"/>
+            <path d="M 380 110 L 255 183" fill="none" stroke="var(--gold-deep)" stroke-width="1.8" marker-end="url(#arr-gold)"/>
+            <path d="M 510 110 L 568 183" fill="none" stroke="var(--danger)" stroke-width="1.8" marker-end="url(#arr-danger)"/>
+            <path d="M 685 242 L 723 242" fill="none" stroke="var(--line-strong)" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+            <path d="M 222 307 L 222 342" fill="none" stroke="var(--ok)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-ok)"/>
+            <path d="M 577 344 L 577 301" fill="none" stroke="var(--ok)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-ok)"/>
+            <text x="232" y="330" font-size="10.5" font-family="var(--font-mono)" fill="var(--ok)">читают архив</text>
+            <text x="587" y="330" font-size="10.5" font-family="var(--font-mono)" fill="var(--ok)">AddUser с теми же ключами</text>
+          </svg>
+          <div class="diagram-caption">Взаимодействие <code>rw-cleaner</code> с PostgreSQL, RWMS/Remnawave, локальным WAL-томом и потребителями <code>subscription_archives</code>.</div>
+        </div>
+
+        <div class="callout callout-danger">
+          <div class="callout-title">Правила безопасности продакшена (Remnawave Safety Rules)</div>
+          <ul>
+            <li><strong>Единственное исключение:</strong> только <code>monkey-island-rw-cleaner</code> разрешено вызывать <code>DeleteUser</code> в Remnawave. Все остальные сервисы не имеют права удалять подписки.</li>
+            <li><strong>Dry-run по умолчанию:</strong> без флага CLI <code>--execute</code> БД открывается с <code>postgresql_readonly=True</code>, а в панели выполняется только чтение. Переменная <code>EXECUTE=true</code> намеренно игнорируется; серверный <code>./run.sh</code> дополнительно требует <code>RW_CLEANER_ALLOW_EXECUTE=yes</code>.</li>
+            <li><strong>Сироты неприкосновенны:</strong> подписки в панели без строки <code>users</code> не удаляются никогда (нет <code>user_id</code> → нет архива → удаление необратимо). Флаг <code>--include-orphans</code> удалён и завершается кодом <code>2</code>.</li>
+            <li><strong>Тег принадлежит владельцу:</strong> любая подписка с непустым <code>tag</code> (даже пробел или <code>"FREE"</code>) пропускается с <code>owner_tagged</code> на всех этапах.</li>
+            <li><strong>Миграции БД только через бота:</strong> никогда не запускай Alembic в <code>rw-cleaner</code> и не правь БД вручную. После первых оплат CloudPayments / PayAnyWay / Cashera / Stars <strong>откат образа на старую версию с <code>--execute</code> запрещён</strong> (старый образ не видит новых таблиц оплат).</li>
+            <li><strong>Постоянный том для <code>STATE_PATH</code>:</strong> потеря каталога <code>report/</code> означает потерю журнала упреждающей записи (<code>pending</code>/<code>uncertain</code>) и списка отключённых в фазе 1 подписок.</li>
+          </ul>
+        </div>
+
+        <h2>Быстрый переход по разделам</h2>
+        <div class="card-grid">
+          <a class="card card-link" href="#p02">
+            <span class="tag info">Архитектура</span>
+            <h3 style="margin-top:8px">Слои и карта каталогов</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px">Схема слоёв, роль каждого файла из <code>rw_cleaner/</code>, <code>docker/</code> и <code>proto/</code>, красные линии.</p>
+          </a>
+          <a class="card card-link" href="#p05">
+            <span class="tag gold">6 Сквозных потоков</span>
+            <h3 style="margin-top:8px">End-to-End трассы + Breakpoints</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px">Preflight, <code>expired</code>, двухфазный <code>free_inactive</code>, WAL <code>pending</code>/<code>uncertain</code>, карантин и восстановление из архива.</p>
+          </a>
+          <a class="card card-link" href="#p06">
+            <span class="tag danger">Безопасность</span>
+            <h3 style="margin-top:8px">10 уровней защиты</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px">Retention, расхождения PG/RWMS, 6 платёжных шлюзов (включая Stars и Cashera), гонки, идемпотентность.</p>
+          </a>
+          <a class="card card-link" href="#p09">
+            <span class="tag ok">Эксплуатация</span>
+            <h3 style="margin-top:8px">Деплой и Runbook инцидентов</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px">Выкатка <code>deploy.sh</code>, гейты шлюзов, разбор кодов выхода <code>0..6</code> и инцидента <code>DISABLED_SOFT</code>.</p>
+          </a>
+        </div>
+      </article>
+
+      <!-- ================================================================= -->
+      <!-- PAGE 01: STACK, PATTERNS & C++ MENTAL MODEL                       -->
+      <!-- ================================================================= -->
+      <article class="page" id="p01" hidden>
+        <div class="page-meta">
+          <span class="tag gold">Часть I · Стек и ментальная модель</span>
+          <span class="tag">C++ / Qt / Linux → Python 3.12 + SQLAlchemy 2 + gRPC</span>
+        </div>
+        <h1 tabindex="-1">Стек, паттерны и словарь C++ ↔ Python (RW Cleaner)</h1>
+        <p class="lead">
+          В отличие от веб-сервисов и демонов, <code>rw-cleaner</code> устроен предельно близко к системному Linux-инструменту
+          на C++: один однопоточный процесс с <code>flock</code>, <code>fsync</code>-журналом упреждающей записи,
+          пессимистичными блокировками в PostgreSQL и чистыми функциями принятия решений.
+        </p>
+
+        <h2>Словарь аналогий: C++ / Qt / Linux ↔ стек RW Cleaner</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Привычный C++ / Qt / Linux</th><th>Реализация в <code>rw-cleaner</code></th><th>Где смотреть</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>const struct</code> (value type, immutable)</td>
+                <td><code>@dataclasses.dataclass(frozen=True)</code> — неизменяемые снимки и конфигурации</td>
+                <td><a href="#p12" data-jump-symbol="PanelSnapshot"><code>PanelSnapshot</code></a>, <a href="#p12" data-jump-symbol="DbFacts"><code>DbFacts</code></a>, <a href="#p12" data-jump-symbol="Decision"><code>Decision</code></a>, <a href="#p12" data-jump-symbol="CleanerConfig"><code>CleanerConfig</code></a></td>
+              </tr>
+              <tr>
+                <td><code>QEventLoop</code> / однопоточный <code>epoll</code></td>
+                <td><code>asyncio.run(run_from_config(config))</code> + <code>grpc.aio</code> (нет потоков и <code>create_task</code> — строгая последовательность)</td>
+                <td><a href="#p12" data-jump-symbol="run_from_config"><code>run_from_config</code></a>, <a href="#p12" data-jump-symbol="Cleaner"><code>Cleaner.run</code></a></td>
+              </tr>
+              <tr>
+                <td><code>flock(fd, LOCK_EX | LOCK_NB)</code></td>
+                <td>Ровно <code>fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)</code> на файле <code>&lt;state&gt;.lock</code></td>
+                <td><a href="#p12" data-jump-symbol="DisabledState"><code>DisabledState.acquire</code></a></td>
+              </tr>
+              <tr>
+                <td>Атомарная запись конфига/WAL: <code>tmp</code> → <code>fsync</code> → <code>rename</code> → <code>fsync(dir)</code></td>
+                <td>Ровно та же POSIX-схема: <code>.tmp</code> + <code>os.fsync(fd)</code> + <code>os.replace()</code> + <code>os.fsync(dir_fd)</code></td>
+                <td><code>rw_cleaner/state.py:_write</code></td>
+              </tr>
+              <tr>
+                <td>Межпроцессный <code>pthread_mutex_trylock</code> на кластере</td>
+                <td>Сессионный <code>pg_try_advisory_lock(0x6D695F72775F636C)</code> (ASCII <code>"mi_rw_cl"</code>) на отдельном соединении PG</td>
+                <td><a href="#p12" data-jump-symbol="AdvisoryLock"><code>AdvisoryLock</code></a></td>
+              </tr>
+              <tr>
+                <td><code>try_lock</code> на конкретный объект</td>
+                <td><code>SELECT ... FROM users WHERE id = :id FOR UPDATE NOWAIT</code> (код ошибки PG <code>55P03</code> → немедленный пропуск)</td>
+                <td><a href="#p12" data-jump-symbol="lock_user_query"><code>lock_user_query</code></a></td>
+              </tr>
+              <tr>
+                <td>RAII-обёртка ресурса (<code>std::lock_guard</code>)</td>
+                <td>Контекстный менеджер <code>with AdvisoryLock(engine) as acquired:</code> и <code>with self._session_factory() as session:</code></td>
+                <td><a href="#p12" data-jump-symbol="run_locked"><code>run_locked</code></a>, <code>rw_cleaner/cleanup.py</code></td>
+              </tr>
+              <tr>
+                <td>Signal/cancel safety (<code>SIGINT</code> / thread cancel)</td>
+                <td>Перехват <code>BaseException</code> (ловит <code>asyncio.CancelledError</code>, <code>KeyboardInterrupt</code>, <code>SystemExit</code>) с пометкой WAL → <code>uncertain</code> и <code>raise</code></td>
+                <td><code>Cleaner._delete_under_lock</code>, <code>Cleaner._disable_under_lock</code></td>
+              </tr>
+              <tr>
+                <td>Чистый доменный предикат без побочных эффектов</td>
+                <td>Чистые функции <code>decide_expired</code> / <code>decide_free_inactive</code>: на входе <code>(PanelSnapshot, DbFacts, RuleConfig, now)</code>, на выходе <code>Decision</code></td>
+                <td><a href="#p12" data-jump-symbol="decide_expired"><code>decide_expired</code></a>, <a href="#p12" data-jump-symbol="decide_free_inactive"><code>decide_free_inactive</code></a></td>
+              </tr>
+              <tr>
+                <td>Dependency Injection через интерфейсы</td>
+                <td>Параметры конструктора <code>Cleaner(..., session_factory, rwms, sleep, clock, monotonic)</code> — в тестах подменяются детерминированно</td>
+                <td><a href="#p12" data-jump-symbol="Cleaner"><code>Cleaner.__init__</code></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Модель конкурентности, транзакций и блокировок</h2>
+        <p>
+          Внутри самого процесса <code>rw-cleaner</code> <strong>нет параллелизма</strong>: кандидаты обрабатываются строго по одному
+          в одном цикле событий (<code>asyncio</code> нужен только потому, что общий клиент <code>common.rwms_client.RwmsClient</code>
+          построен на <code>grpc.aio</code>). Запросы к PostgreSQL идут через <strong>синхронный</strong> SQLAlchemy 2.0 + <code>psycopg2</code>
+          — это осознанное решение: короткие синхронные транзакции внутри однопоточного batch-скрипта проще, предсказуемее и не создают
+          конкуренции внутри самого очистителя.
+        </p>
+        <p>
+          Реальная конкурентность возникает <strong>между <code>rw-cleaner</code> и внешним миром</strong> (платёжные вебхуки, бот, сайт,
+          <code>yk-recurrent</code>, <code>user-notify</code>, второй экземпляр <code>rw-cleaner</code>). Она закрыта тремя уровнями:
+        </p>
+        <ol class="steps">
+          <li><strong>Уровень процесса (один экземпляр на БД и файл):</strong> <code>AdvisoryLock</code> держит выделенное соединение с <code>pg_try_advisory_lock</code> весь запуск; при <code>--execute</code> дополнительно берётся эксклюзивный <code>flock</code> на <code>&lt;STATE_PATH&gt;.lock</code>. Конкурентный запуск сразу выходит с кодом <code>3</code>.</li>
+          <li><strong>Уровень пользователя (строка <code>users</code>):</strong> на время финальной перепроверки, вызова <code>UpdateUser(DISABLED)</code> / <code>DeleteUser</code> и ожидания подтверждения <code>_confirm</code> удерживается транзакция с <code>SELECT ... FROM users WHERE id = :uid FOR UPDATE NOWAIT</code>. Если в этот момент платёж держит строку — <code>PG_LOCK_NOT_AVAILABLE (55P03)</code> немедленно отменяет удаление (<code>skipped:user_row_locked</code>). Если платёж придёт после — он подождёт <code>COMMIT</code> очистителя, увидит <code>NOT_FOUND</code> в панели и восстановит подписку из <code>subscription_archives</code>.</li>
+          <li><strong>Уровень неубиваемой согласованности (WAL на диске):</strong> до любого мутирующего RPC в <code>STATE_PATH</code> синхронно (<code>fsync</code>) пишется запись <code>state="pending"</code>. Даже <code>SIGKILL</code> / OOM прямо посередине сетевого вызова оставляет след на диске, который блокирует следующие запуски до перепроверки и карантина.</li>
+        </ol>
+
+        <h2>Два ключевых паттерна прямо из исходников</h2>
+
+        <div class="code-block">
+          <div class="code-head"><span>rw_cleaner/state.py · POSIX-атомарная запись WAL (tmp + fsync + replace + dir fsync)</span><button type="button" class="code-copy">Копировать</button></div>
+          <pre><code>def _write(self, entries: dict[str, DisabledEntry], uncertain: dict[str, UncertainEntry]) -&gt; None:
+    self.path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "version": STATE_VERSION,  # 3
+        "entries": [dataclasses.asdict(e) for e in entries.values()],
+        "uncertain": [dataclasses.asdict(e) for e in uncertain.values()],
+    }
+    tmp = self.path.with_name(self.path.name + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as handle:
+        json.dump(payload, handle, ensure_ascii=False, indent=1)
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(tmp, self.path)
+    dir_fd = os.open(self.path.parent, os.O_RDONLY)
+    try:
+        os.fsync(dir_fd)
+    finally:
+        os.close(dir_fd)</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-head"><span>rw_cleaner/cleanup.py · Блокировка строки users и удержание её на время DeleteUser + _confirm</span><button type="button" class="code-copy">Копировать</button></div>
+          <pre><code>def lock_user_query(user_id: int):
+    return (
+        select(User.id, User.username, User.autopay_allow)
+        .where(User.id == user_id)
+        .with_for_update(nowait=True)
+    )
+
+# Внутри Cleaner._delete_under_lock():
+# 1. session.execute(lock_user_query(user_id)) -&gt; 55P03 =&gt; skipped:user_row_locked
+# 2. _recheck_under_lock(): строгое перечитывание панели + проверка архива + load_db_facts + _decide
+# 3. _write_ahead(UncertainEntry(..., state="pending")) -&gt; ошибка диска =&gt; DeleteUser НЕ уходит!
+# 4. response = await self._rwms.delete_user(row.panel.uuid, timeout=cfg.rwms_timeout_seconds)
+# 5. Если исход не ясен -&gt; _mark_uncertain(record) + _confirm() ПОД БЛОКИРОВКОЙ до confirm_bound
+# 6. session.commit() — транзакция ничего не писала, COMMIT лишь снимает блокировку users</code></pre>
+        </div>
+
+        <div class="callout callout-cpp">
+          <div class="callout-title">Важная тонкость для C++-инженера: PostgreSQL и прерванные транзакции</div>
+          <p>
+            В SQLite ошибка одного запроса не мешает следующему в той же транзакции, а в PostgreSQL любая ошибка SQL переводит
+            транзакцию в состояние <code>aborted</code> (все последующие запросы падают с <code>InFailedSqlTransaction</code> до <code>ROLLBACK</code>).
+            Именно поэтому в <a href="#p12" data-jump-symbol="payment_schema_problems"><code>payment_schema_problems()</code></a> после каждого
+            исключения вызывается <code>session.rollback()</code>, чтобы собрать <em>полный</em> список проблемных таблиц, а тесты
+            <code>tests/test_postgres_payment_facts.py</code> гоняют эти сценарии против настоящего PostgreSQL.
+          </p>
+        </div>
+      </article>
+
+      <!-- ================================================================= -->
+      <!-- PAGE 02: ARCHITECTURE & DIRECTORY MAP                             -->
+      <!-- ================================================================= -->
+      <article class="page" id="p02" hidden>
+        <div class="page-meta">
+          <span class="tag gold">Часть II · Архитектура и контракты</span>
+          <span class="tag">Слои, каталоги, красные линии</span>
+        </div>
+        <h1 tabindex="-1">Архитектура и карта каталогов</h1>
+        <p class="lead">
+          Вся логика сервиса компактно уложена в 5 рабочих файлов внутри <code>rw_cleaner/</code> (3 715 строк кода).
+          Зависимости направлены строго сверху вниз: оркестратор <code>cleanup.py</code> собирает воедино чистые правила
+          (<code>rules.py</code>), проекцию панели (<code>panel.py</code>), локальный WAL (<code>state.py</code>) и отчётность (<code>report.py</code>).
+        </p>
+
+        <h2>Слоистая внутренняя архитектура</h2>
+        <div class="diagram-box">
+          <svg viewBox="0 0 920 465" width="920" height="465" role="img" aria-label="Слоистая внутренняя архитектура monkey-island-rw-cleaner">
+            <defs>
+              <marker id="a2-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--gold-deep)"/>
+              </marker>
+              <marker id="a2-line" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--line-strong)"/>
+              </marker>
+            </defs>
+
+            <!-- Layer 1: Entry / CLI -->
+            <rect x="20" y="16" width="880" height="72" rx="10" fill="var(--surface-subtle)" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <text x="36" y="38" font-size="11" font-weight="700" font-family="var(--font-display)" fill="var(--muted)">СЛОЙ 1 · ТОЧКА ВХОДА И ИНФРАСТРУКТУРА ЗАПУСКА</text>
+            <rect x="36" y="48" width="130" height="30" rx="6" fill="var(--surface)" stroke="var(--line-strong)"/>
+            <text x="101" y="67" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" fill="var(--ink)">main.py</text>
+            <rect x="184" y="48" width="175" height="30" rx="6" fill="var(--surface)" stroke="var(--line-strong)"/>
+            <text x="271" y="67" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" fill="var(--ink)">parse_args() / Config</text>
+            <rect x="377" y="48" width="235" height="30" rx="6" fill="var(--surface)" stroke="var(--line-strong)"/>
+            <text x="494" y="67" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" fill="var(--ink)">run_from_config (readonly?)</text>
+            <rect x="630" y="48" width="252" height="30" rx="6" fill="var(--info-bg)" stroke="var(--info)"/>
+            <text x="756" y="67" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" fill="var(--info)">AdvisoryLock (pg_try_advisory_lock)</text>
+
+            <!-- Layer 2: Orchestrator -->
+            <rect x="20" y="114" width="880" height="106" rx="10" fill="var(--gold-soft)" stroke="var(--gold-deep)" stroke-width="2"/>
+            <text x="36" y="136" font-size="11" font-weight="700" font-family="var(--font-display)" fill="var(--warn)">СЛОЙ 2 · ОРКЕСТРАТОР ПРОХОДА — Cleaner (rw_cleaner/cleanup.py · 2 459 LOC)</text>
+            <rect x="36" y="148" width="154" height="58" rx="8" fill="var(--surface)" stroke="var(--gold-deep)"/>
+            <text x="113" y="170" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">Recovery &amp; WAL</text>
+            <text x="113" y="186" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--muted)">_recover_disabled</text>
+            <text x="113" y="199" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--muted)">_recheck_uncertain</text>
+
+            <rect x="206" y="148" width="156" height="58" rx="8" fill="var(--surface)" stroke="var(--gold-deep)"/>
+            <text x="284" y="170" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">Preflight</text>
+            <text x="284" y="186" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--muted)">_load_settings</text>
+            <text x="284" y="199" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--muted)">_payment_schema_ready</text>
+
+            <rect x="378" y="148" width="156" height="58" rx="8" fill="var(--surface)" stroke="var(--gold-deep)"/>
+            <text x="456" y="170" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">Scan &amp; Guards</text>
+            <text x="456" y="186" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--muted)">_scan (StreamUsers)</text>
+            <text x="456" y="199" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--muted)">_guards_pass (ratios)</text>
+
+            <rect x="550" y="148" width="160" height="58" rx="8" fill="var(--surface)" stroke="var(--danger)"/>
+            <text x="630" y="170" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--font-mono)" fill="var(--danger)">Execute (Locked)</text>
+            <text x="630" y="186" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--muted)">_process / _delete_under_lock</text>
+            <text x="630" y="199" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--muted)">_execute_two_phase</text>
+
+            <rect x="726" y="148" width="156" height="58" rx="8" fill="var(--surface)" stroke="var(--ok)"/>
+            <text x="804" y="170" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--font-mono)" fill="var(--ok)">Confirm &amp; Heal</text>
+            <text x="804" y="186" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--muted)">_confirm / _reenable</text>
+            <text x="804" y="199" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--muted)">_close_aborted_archive</text>
+
+            <!-- Layer 3: Domain & Local Adapters -->
+            <rect x="20" y="246" width="206" height="104" rx="10" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <text x="123" y="268" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">rw_cleaner/rules.py</text>
+            <text x="123" y="284" text-anchor="middle" font-size="10.2" font-family="var(--font-mono)" fill="var(--muted)">665 LOC · Чистые правила + БД</text>
+            <text x="32" y="304" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">• payment_schema_problems</text>
+            <text x="32" y="320" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">• load_db_facts / DbFacts</text>
+            <text x="32" y="336" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">• decide_expired / free</text>
+
+            <rect x="244" y="246" width="206" height="104" rx="10" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <text x="347" y="268" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">rw_cleaner/panel.py</text>
+            <text x="347" y="284" text-anchor="middle" font-size="10.2" font-family="var(--font-mono)" fill="var(--muted)">173 LOC · Несекретный снимок</text>
+            <text x="256" y="304" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">• PanelSnapshot (no secrets)</text>
+            <text x="256" y="320" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">• iter_panel_users (cursor)</text>
+            <text x="256" y="336" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">• same_credentials()</text>
+
+            <rect x="468" y="246" width="206" height="104" rx="10" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <text x="571" y="268" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">rw_cleaner/state.py</text>
+            <text x="571" y="284" text-anchor="middle" font-size="10.2" font-family="var(--font-mono)" fill="var(--muted)">293 LOC · WAL v3 + flock</text>
+            <text x="480" y="304" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">• DisabledState (flock)</text>
+            <text x="480" y="320" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">• DisabledEntry / Uncertain</text>
+            <text x="480" y="336" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">• confirm_disable() atomic</text>
+
+            <rect x="692" y="246" width="208" height="104" rx="10" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <text x="796" y="268" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">rw_cleaner/report.py</text>
+            <text x="796" y="284" text-anchor="middle" font-size="10.2" font-family="var(--font-mono)" fill="var(--muted)">124 LOC · Логи и CSV</text>
+            <text x="704" y="304" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">• kv(**fields) key=value</text>
+            <text x="704" y="320" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">• ReportRow (21 колонка)</text>
+            <text x="704" y="336" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">• write_report() CSV</text>
+
+            <!-- Layer 4: common submodule & proto -->
+            <rect x="20" y="378" width="585" height="72" rx="10" fill="var(--info-bg)" stroke="var(--info)" stroke-width="1.5"/>
+            <text x="36" y="400" font-size="11" font-weight="700" font-family="var(--font-display)" fill="var(--info)">СЛОЙ 4 · SUBMODULE common/ (ЧИСТЫЕ КОНТРАКТЫ И ORM)</text>
+            <text x="36" y="420" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">models/db.py · subscription_archive.py · autopay_chains.py · free_tier.py</text>
+            <text x="36" y="437" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">rwms_client.py (RwmsClient / RwmsUnavailableError) · paw_orders.py · logger</text>
+
+            <rect x="624" y="378" width="276" height="72" rx="10" fill="var(--surface-subtle)" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <text x="640" y="400" font-size="11" font-weight="700" font-family="var(--font-display)" fill="var(--muted)">СЛОЙ 4 · PROTO / gRPC СТАБЫ</text>
+            <text x="640" y="420" font-size="10.8" font-family="var(--font-mono)" fill="var(--ink-2)">proto/rwmanager.proto (339 LOC)</text>
+            <text x="640" y="437" font-size="10.8" font-family="var(--font-mono)" fill="var(--ink-2)">rwmanager_pb2.py + pb2_grpc.py</text>
+
+            <!-- Connectors -->
+            <path d="M 460 88 L 460 112" fill="none" stroke="var(--gold-deep)" stroke-width="1.8" marker-end="url(#a2-gold)"/>
+            <path d="M 123 220 L 123 244" fill="none" stroke="var(--gold-deep)" stroke-width="1.6" marker-end="url(#a2-gold)"/>
+            <path d="M 347 220 L 347 244" fill="none" stroke="var(--gold-deep)" stroke-width="1.6" marker-end="url(#a2-gold)"/>
+            <path d="M 571 220 L 571 244" fill="none" stroke="var(--gold-deep)" stroke-width="1.6" marker-end="url(#a2-gold)"/>
+            <path d="M 796 220 L 796 244" fill="none" stroke="var(--gold-deep)" stroke-width="1.6" marker-end="url(#a2-gold)"/>
+            <path d="M 123 350 L 123 376" fill="none" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#a2-line)"/>
+            <path d="M 347 350 L 347 376" fill="none" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#a2-line)"/>
+            <path d="M 390 350 L 700 376" fill="none" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a2-line)"/>
+          </svg>
+          <div class="diagram-caption">Слоистая структура <code>monkey-island-rw-cleaner</code>: зависимости идут строго сверху вниз, без циклов.</div>
+        </div>
+
+        <h2>Полная карта каталогов и файлов</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Путь</th><th>Размер</th><th>Назначение и ответственность</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>main.py</code></td><td class="num-col">4 L</td><td>Точка входа CLI: вызывает <a href="#p12" data-jump-symbol="main"><code>rw_cleaner.cleanup.main()</code></a> и возвращает exit code <code>0..6</code>.</td></tr>
+              <tr><td><code>rw_cleaner/cleanup.py</code></td><td class="num-col">2 459 L</td><td>Ядро: <code>parse_args</code>, <code>CleanerConfig</code>, <code>CleanupSummary</code>, <code>AdvisoryLock</code>, класс <code>Cleaner</code> (восстановление, preflight, перебор, предохранители, <code>_process</code>, двухфазный <code>free_inactive</code>, WAL, <code>_confirm</code>, <code>_reenable</code>, <code>--clear-uncertain</code>).</td></tr>
+              <tr><td><code>rw_cleaner/rules.py</code></td><td class="num-col">665 L</td><td>Реестр <code>PAYMENT_FACT_MODELS</code> (14 таблиц), проверка схемы <code>payment_schema_problems</code>, сбор <code>DbFacts</code> (<code>load_db_facts</code>, <code>stars_activity</code>, <code>stars_subscription</code>, <code>recent_payment_activity</code>, <code>paw_money_moved_unrecorded</code>, <code>last_successful_payment</code>) и чистые правила <code>decide_expired</code> / <code>decide_free_inactive</code>.</td></tr>
+              <tr><td><code>rw_cleaner/state.py</code></td><td class="num-col">293 L</td><td>Атомарный JSON-файл состояния v3 (<code>DisabledState</code>, <code>DisabledEntry</code>, <code>UncertainEntry</code>), обратная совместимость с v1/v2, <code>flock</code>, <code>confirm_disable</code>.</td></tr>
+              <tr><td><code>rw_cleaner/panel.py</code></td><td class="num-col">173 L</td><td>Несекретный снимок <code>PanelSnapshot</code> (+ <code>activity_fingerprint()</code>), курсорный итератор <code>iter_panel_users</code> с защитой от зацикливания курсора, сверка <code>same_credentials</code>.</td></tr>
+              <tr><td><code>rw_cleaner/report.py</code></td><td class="num-col">124 L</td><td>Форматтер <code>kv(**fields)</code>, структура <code>ReportRow</code> (21 колонка <code>REPORT_COLUMNS</code>) и экспорт CSV <code>write_report</code>.</td></tr>
+              <tr><td><code>proto/rwmanager.proto</code></td><td class="num-col">339 L</td><td>gRPC-контракт <code>RwManager</code> (18 RPC) + сгенерированные <code>rwmanager_pb2*.py</code>; пересборка через <code>./makepb.sh</code>.</td></tr>
+              <tr><td><code>common/</code> (submodule)</td><td class="num-col">общий</td><td>ORM-модели БД (<code>models/db.py</code>), <code>subscription_archive.py</code>, <code>autopay_chains.py</code>, <code>free_tier.py</code>, <code>paw_orders.py</code>, <code>rwms_client.py</code>, <code>setup_logger.py</code>.</td></tr>
+              <tr><td><code>docker/</code></td><td class="num-col">7 файлов</td><td>Multi-stage <code>Dockerfile</code> (Python 3.12-slim), <code>docker-compose.yml</code>, <code>.env.example</code>, <code>build-image-amd64.sh</code>, <code>deploy.sh</code>, <code>run.sh</code> (замок <code>RW_CLEANER_ALLOW_EXECUTE=yes</code>), <code>logs.sh</code>.</td></tr>
+              <tr><td><code>tests/</code></td><td class="num-col">16 файлов</td><td>272 автотеста: правила, все шлюзы (YK/WATA/CP/PAW/Cashera/Stars/bot-invoice), полный цикл, двухфазный режим, WAL, <code>uncertain</code>, реальный PostgreSQL, docker-скрипты и контроль <code>README.md</code>.</td></tr>
+              <tr><td><code>requirements*.txt</code>, <code>pytest.ini</code></td><td class="num-col">конфиги</td><td>Строго запиненные версии зависимостей (инцидент 2026-07-07) и конфигурация pytest (<code>pythonpath = .</code>).</td></tr>
+              <tr><td><code>docs/guide/</code></td><td class="num-col">Confluence</td><td>Этот автономный справочник (<code>index.html</code>), индексатор <code>extract_codebase.py</code>, данные <code>data/codebase.js</code> и <code>rebuild-docs.sh</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Оптимальный порядок первого чтения кода</h2>
+        <ol class="steps">
+          <li><strong><a href="#p12" data-jump-symbol="PanelSnapshot"><code>rw_cleaner/panel.py</code></a> (173 L)</strong> — понять, какие поля подписки видит очиститель, почему секреты обрезаются на входе и как устроен <code>activity_fingerprint()</code>.</li>
+          <li><strong><a href="#p12" data-jump-symbol="decide_expired"><code>rw_cleaner/rules.py</code></a> (665 L)</strong> — прочитать сверху вниз: <code>PAYMENT_FACT_MODELS</code> → <code>payment_schema_problems</code> → <code>stars_activity</code> / <code>recent_payment_activity</code> / <code>last_successful_payment</code> → <code>load_db_facts</code> → <code>decide_expired</code> и <code>decide_free_inactive</code>.</li>
+          <li><strong><a href="#p12" data-jump-symbol="DisabledState"><code>rw_cleaner/state.py</code></a> (293 L)</strong> — разобраться с форматом файла состояния v3, <code>flock</code>, <code>UncertainEntry(pending|uncertain)</code> и атомарным <code>confirm_disable()</code>.</li>
+          <li><strong><a href="#p12" data-jump-symbol="ReportRow"><code>rw_cleaner/report.py</code></a> (124 L)</strong> — увидеть все 21 колонку CSV и форматтер <code>kv()</code>.</li>
+          <li><strong><a href="#p12" data-jump-symbol="Cleaner"><code>rw_cleaner/cleanup.py</code></a> (2 459 L)</strong> — читать блоками: <code>parse_args</code> (в конце файла) → <code>Cleaner.run</code> → <code>_recover_disabled</code> и <code>_recheck_uncertain</code> → <code>_scan</code> и <code>_guards_pass</code> → <code>_process</code> и <code>_delete_under_lock</code> → <code>_execute_two_phase</code> и <code>_reenable</code>.</li>
+          <li><strong><code>common/subscription_archive.py</code> (192 L) и <code>docker/run.sh</code> (44 L)</strong> — увидеть вторую половину обратимого удаления (восстановление в соседних сервисах) и серверный замок запуска.</li>
+        </ol>
+
+        <div class="callout callout-danger">
+          <div class="callout-title">Красные линии — что НЕЛЬЗЯ менять без плана совместимости</div>
+          <ul>
+            <li><strong>Не деградировать проверку платёжных таблиц:</strong> никогда не заменяй <code>autopay_exists_clause</code> на <code>user_has_autopay</code> (тот глотает <code>42P01</code> в savepoint как «нет цепочек») и не ослабляй <code>payment_schema_problems()</code>.</li>
+            <li><strong>Не добавлять удаление сирот:</strong> возврат флага вроде <code>--include-orphans</code> нарушает главный инвариант обратимости (без <code>users.id</code> нет архива).</li>
+            <li><strong>Не трогать политику тегов:</strong> никогда не фильтруй <code>StreamUsers</code> по <code>tag</code> и не убирай проверку <code>if panel.tag: return REASON_OWNER_TAGGED</code>.</li>
+            <li><strong>Не снижать жёсткие минимумы:</strong> <code>MIN_GRACE_DAYS = 45</code>, <code>MIN_FREE_INACTIVE_DAYS = 30</code>, <code>MIN_FREE_SETTLE_SECONDS = 120.0</code>, <code>MIN_UNCERTAIN_QUARANTINE_HOURS = 1.0</code>, <code>confirm_bound &gt;= 2 × rwms_timeout_seconds</code>.</li>
+            <li><strong>Не включать <code>--execute</code> через env:</strong> никаких <code>os.getenv("EXECUTE")</code>. Деструктивный режим — только явный CLI-флаг.</li>
+            <li><strong>Не ломать формат <code>STATE_PATH</code> и <code>proto/rwmanager.proto</code>:</strong> файлы v1/v2 обязаны читаться; в <code>.proto</code> запрещено удалять/переименовывать поля и менять номера тегов.</li>
+            <li><strong>Не пускать секреты в снимок/логи/отчёт/state:</strong> поля <code>short_uuid</code>, <code>vless_uuid</code>, <code>trojan_password</code>, <code>ss_password</code>, <code>subscription_url</code> и токены рекуррентных цепочек проверяются охранными тестами.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ================================================================= -->
+      <!-- PAGE 03: MODULES & DEPENDENCY GRAPH                               -->
+      <!-- ================================================================= -->
+      <article class="page" id="p03" hidden>
+        <div class="page-meta">
+          <span class="tag gold">Часть II · Архитектура и контракты</span>
+          <span class="tag info">Интерактивный граф из codebase.js</span>
+        </div>
+        <h1 tabindex="-1">Модули и граф зависимостей</h1>
+        <p class="lead">
+          Интерактивный обозреватель модулей репозитория. Выбери модуль слева, чтобы увидеть входящие/исходящие импорты,
+          метрики и список файлов с быстрыми переходами в VS Code и Doxygen-каталог.
+        </p>
+
+        <div class="callout callout-cpp">
+          <div class="callout-title">Направление зависимостей и изоляция от <code>common</code></div>
+          <p>
+            У сервиса три верхнеуровневых модуля: <code>root</code> (4 LOC, <code>main.py</code>) → <code>rw_cleaner</code> (6 файлов, 3 715 LOC) → <code>proto</code> (2 индексируемых файла, 950 LOC) + внешние модули из git-подмодуля <code>common/</code>
+            (<code>common/models</code>, <code>common/subscription_archive</code>, <code>common/free_tier</code>, <code>common/autopay_chains</code>, <code>common/rwms_client</code>, <code>common/account_deletion</code>, <code>common/setup_logger</code>, <code>common/paw_orders</code>).
+            Внутри <code>rw_cleaner/</code> зависимости ацикличны: <code>panel.py</code> и <code>state.py</code> не зависят от других модулей пакета; <code>rules.py</code> импортирует только <code>PanelSnapshot</code> из <code>panel.py</code>; <code>report.py</code> — только типы из <code>panel.py</code> и <code>rules.py</code>; <code>cleanup.py</code> собирает их вместе.
+          </p>
+        </div>
+
+        <div class="mod-grid">
+          <div class="mod-list" id="mod-list" aria-label="Список модулей"></div>
+          <div class="mod-detail" id="mod-detail">Загрузка графа зависимостей...</div>
+        </div>
+      </article>
+
+      <!-- ================================================================= -->
+      <!-- PAGE 04: CONTRACTS (GRPC, DB, WAL, CSV, ENV)                      -->
+      <!-- ================================================================= -->
+      <article class="page" id="p04" hidden>
+        <div class="page-meta">
+          <span class="tag gold">Часть II · Архитектура и контракты</span>
+          <span class="tag">gRPC · PostgreSQL · WAL v3 · CSV · CLI/Env</span>
+        </div>
+        <h1 tabindex="-1">Контракты: gRPC, БД, WAL, CSV и Env</h1>
+        <p class="lead">
+          <code>rw-cleaner</code> не открывает HTTP-портов и не использует Redis (библиотека <code>redis</code> в <code>requirements.txt</code>
+          присутствует только из-за единого набора зависимостей с <code>common</code>). Все его внешние интерфейсы — это 4 RPC в RWMS,
+          прямое чтение/архивирование в PostgreSQL, локальный WAL-файл состояния, CSV-отчёт, коды выхода ОС и параметры CLI/Env.
+        </p>
+
+        <h2>1. Контракт gRPC (<a href="#p12" data-jump-symbol="RwManager"><code>RwManager</code></a> · <code>proto/rwmanager.proto</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>RPC / метод <a href="#p12" data-jump-symbol="RwmsClient"><code>RwmsClient</code></a></th><th>Запрос → Ответ</th><th>Как использует <code>rw-cleaner</code></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>StreamUsers</code><br><code>rwms.stream_users(...)</code></td>
+                <td><code>StreamUsersRequest(size, cursor, status, external_squad_uuid)</code> → <code>StreamUsersReply(users, next_cursor, has_more)</code></td>
+                <td>Keyset-перебор панели по курсору с таймаутом <code>STREAM_TIMEOUT_SECONDS</code> (60 с). Для <code>expired</code>: <code>status=EXPIRED</code>; для <code>free_inactive</code>: <code>external_squad_uuid=&lt;FREE&gt;</code> (lower). По <code>tag</code> не фильтрует никогда. Повторный или отсутствующий курсор → <a href="#p12" data-jump-symbol="PanelScanError"><code>PanelScanError</code></a> (код 5).</td>
+              </tr>
+              <tr>
+                <td><code>GetUserByUsername</code><br><code>rwms.get_user_by_username_strict(...)</code></td>
+                <td><code>GetUserByUsernameRequest(username)</code> → <code>UserResponse | NOT_FOUND</code></td>
+                <td>Строгое перечитывание: <code>None</code> — только достоверный <code>NOT_FOUND</code>; любая другая ошибка/таймаут — <a href="#p12" data-jump-symbol="RwmsUnavailableError"><code>RwmsUnavailableError</code></a>. Вызывается до архива, под блокировкой <code>users</code>, в <code>_confirm</code> и в <code>_observe</code>.</td>
+              </tr>
+              <tr>
+                <td><code>UpdateUser</code><br><code>rwms.update_user(...)</code></td>
+                <td><code>UpdateUserRequest(uuid, status=DISABLED|ACTIVE)</code> → <code>UserResponse</code></td>
+                <td>Только в <code>free_inactive</code> и recovery/uncertain. Передаются <strong>исключительно</strong> два поля: <code>uuid</code> и <code>status</code> (тег, отряды, срок и лимиты не затрагиваются).</td>
+              </tr>
+              <tr>
+                <td><code>DeleteUser</code><br><code>rwms.delete_user(uuid)</code></td>
+                <td><code>DeleteUserRequest(uuid)</code> → <code>DeleteUserResponse(is_deleted)</code></td>
+                <td>Вызывается под блокировкой <code>users</code> после <code>COMMIT</code> архива и <code>fsync</code> WAL-записи <code>pending</code>. Ответ <code>None</code>, <code>is_deleted=False</code> или исключение → немедленно <code>uncertain</code> + цикл <code>_confirm</code> под блокировкой.</td>
+              </tr>
+              <tr>
+                <td><code>AddUser</code><br>(соседние сервисы)</td>
+                <td><code>AddUserRequest(..., short_uuid, vless_uuid, trojan_password, ss_password, created_at, tag)</code></td>
+                <td>Сам <code>rw-cleaner</code> <code>AddUser</code> не вызывает — его вызывают бот, сайт, payment, yk-recurrent и user-notify, подставляя поля из <code>subscription_archives</code> через <code>common.subscription_archive.apply_archive()</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Контракт PostgreSQL (таблицы и права доступа)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Группа / Таблицы</th><th>Операции <code>rw-cleaner</code></th><th>Назначение</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="#p12" data-jump-symbol="SubscriptionArchive"><code>subscription_archives</code></a></td>
+                <td><span class="tag gold">INSERT / UPDATE</span> (только <code>--execute</code>)</td>
+                <td><strong>Единственная изменяемая таблица.</strong> <code>build_archive</code> + <code>COMMIT</code> до <code>DeleteUser</code>; <code>open_archive_query</code> (<code>FOR UPDATE</code>) для переиспользования; закрытие прерванного архива текущего запуска: <code>restored_at=now</code>, <code>restored_by="rw-cleaner:aborted"</code>.</td>
+              </tr>
+              <tr>
+                <td><a href="#p12" data-jump-symbol="User"><code>users</code></a></td>
+                <td><span class="tag info">SELECT + FOR UPDATE NOWAIT</span></td>
+                <td>Поиск <code>id</code>/<code>expire_at</code> по <code>username</code>, проверка сирот по <code>telegram_id</code>/<code>email</code>, блокировка строки <code>lock_user_query</code> (чтение <code>id, username, autopay_allow</code>). Строки не меняются и не удаляются никогда.</td>
+              </tr>
+              <tr>
+                <td><a href="#p12" data-jump-symbol="SystemSetting"><code>system_settings</code></a></td>
+                <td><span class="tag">SELECT</span></td>
+                <td>Читает <code>internal_squads_uuids</code> (для <code>notes</code>) и 8 ключей <code>FREE_TIER_SETTING_KEYS</code> (главные: <code>free_tier_enabled</code>, <code>free_tier_external_squad_uuid</code>, <code>free_tier_inactive_days</code>).</td>
+              </tr>
+              <tr>
+                <td>Состояние пользователя:<br><code>user_blocks</code>, <code>account_deletion_requests</code>, <code>winback_offers</code>, <code>free_tier_access</code>, <code>temporary_squad_bans</code>, <code>grace_access_grants</code></td>
+                <td><span class="tag">SELECT</span></td>
+                <td>Блокировки аккаунта, заявки на удаление (<code>pending</code>/<code>completed</code>), действующие офферы win-back, флаг <code>on_free</code>/<code>switched_at</code>, активные временные баны и grace-доступы (<code>restored_at IS NULL</code>).</td>
+              </tr>
+              <tr>
+                <td>Платёжные факты (14 моделей <code>PAYMENT_FACT_MODELS</code>):<br><code>yk_payments</code>, <code>wata_invoices</code>, <code>wata_transactions</code>, <code>website_payment_attempts</code>, <code>cp_payments</code>, <code>paw_payments</code>, <code>cashera_payments</code>, <code>cashera_subscriptions</code>, <code>stars_orders</code>, <code>stars_charges</code>, <code>event_logs</code>, <code>yk_recurrent_payments</code>, <code>cp_recurrent_payments</code>, <code>paw_recurrent_payments</code></td>
+                <td><span class="tag danger">Preflight LIMIT 0 + SELECT</span></td>
+                <td>Каждая модель обязана читаться целиком (все колонки) до старта перебора панели; иначе <code>EXIT_AUTO_STOP (4)</code>, <code>stop_reason=payment_schema_unreadable</code>. Используются для <code>ever_paid</code>, <code>last_payment_at</code>, <code>recent_payment</code> и <code>has_recurrent</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Контракт WAL-файла состояния, CSV-отчёта и кодов выхода</h2>
+        <div class="code-block">
+          <div class="code-head"><span>report/rw-cleaner-free-disabled.json · Формат STATE_VERSION = 3 (рядом создаётся .lock)</span><button type="button" class="code-copy">Копировать</button></div>
+          <pre><code>{
+ "version": 3,
+ "entries": [
+  {
+   "panel_uuid": "uuid-idle",
+   "username": "user_example",
+   "user_id": 12345,
+   "disabled_at": "2026-10-11T12:00:00Z"
+  }
+ ],
+ "uncertain": [
+  {
+   "op": "delete",
+   "panel_uuid": "uuid-other",
+   "username": "other_user",
+   "user_id": 12346,
+   "started_at": "2026-10-11T12:05:00Z",
+   "last_checked_at": "2026-10-11T13:00:00Z",
+   "last_observed": "EXPIRED",
+   "archive_id": 10042,
+   "state": "uncertain"
+  }
+ ]
+}</code></pre>
+        </div>
+
+        <p>
+          <strong>CSV-отчёт</strong> (<code>REPORT_COLUMNS</code>, 21 колонка): <code>username</code>, <code>panel_uuid</code>, <code>user_id</code>,
+          <code>mode</code>, <code>tier</code>, <code>decision</code>, <code>reason</code>, <code>action</code>, <code>archive_id</code>,
+          <code>panel_status</code>, <code>panel_expire_at</code>, <code>db_expire_at</code>, <code>expire_diff_hours</code>,
+          <code>first_connected_at</code>, <code>online_at</code>, <code>lifetime_traffic_bytes</code>, <code>ever_paid</code>,
+          <code>last_payment_at</code>, <code>free_switched_at</code>, <code>notes</code>, <code>reenable</code>.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Код</th><th>Константа</th><th>Смысл</th></tr></thead>
+            <tbody>
+              <tr><td class="num-col"><code>0</code></td><td><code>EXIT_OK</code></td><td>Успешно (включая dry-run и «нечего удалять»).</td></tr>
+              <tr><td class="num-col"><code>1</code></td><td><code>EXIT_FAILURES</code></td><td>Часть кандидатов упала с ошибкой, встретился <code>open_archive_mismatch</code>, не записался отчёт или не записалась упреждающая запись <code>pending</code> (запрос в панель не уходил).</td></tr>
+              <tr><td class="num-col"><code>2</code></td><td><code>EXIT_CONFIG</code></td><td>Ошибка аргументов CLI/env, передан удалённый <code>--include-orphans</code>, <code>free_inactive</code> без <code>free_tier_external_squad_uuid</code>, неизвестный UUID в <code>--clear-uncertain</code> или блокировка <code>--execute</code> в <code>run.sh</code>.</td></tr>
+              <tr><td class="num-col"><code>3</code></td><td><code>EXIT_LOCKED</code></td><td>Уже работает другой экземпляр (занят <code>pg_try_advisory_lock</code> или <code>flock</code> на <code>STATE_PATH</code>).</td></tr>
+              <tr><td class="num-col"><code>4</code></td><td><code>EXIT_AUTO_STOP</code></td><td>Предохранитель: <code>payment_schema_unreadable</code> (до скана), <code>orphan_ratio</code>, <code>candidate_ratio</code> или <code>consecutive_failures</code>.</td></tr>
+              <tr><td class="num-col"><code>5</code></td><td><code>EXIT_PANEL_SCAN_FAILED</code></td><td>Сбой <code>StreamUsers</code> или зацикленный курсор — перебор не завершён, ничего не удалялось.</td></tr>
+              <tr><td class="num-col"><code>6</code></td><td><code>EXIT_UNCERTAIN</code></td><td><strong>Нужен человек:</strong> <code>delete_uncertain</code> / <code>disable_uncertain</code>, прерывание во время RPC (<code>interrupted</code>), не удалось снять/конвертировать запись после подтверждённого RPC, в файле есть <code>uncertain</code>/<code>pending</code> (в dry-run тоже 6), не удалось включить подписку обратно или файл состояния не читается.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. Переменные окружения и аргументы CLI</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Env-переменная</th><th>Флаг CLI</th><th>Обяз.</th><th>По умолчанию / Ограничения</th><th>Назначение</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>DATABASE_URL</code></td><td><code>--database-url</code></td><td>Да</td><td>— (формат <code>postgresql+psycopg2://...</code>)</td><td>Строка подключения к PostgreSQL (спецсимволы пароля URL-кодировать).</td></tr>
+              <tr><td><code>RWMS_HOST</code></td><td><code>--rwms-host</code></td><td>Да</td><td>— (обычно <code>localhost</code>)</td><td>Адрес gRPC-сервера RWMS.</td></tr>
+              <tr><td><code>RWMS_PORT</code></td><td><code>--rwms-port</code></td><td>Да</td><td><code>0</code> (требуется &gt;0, обычно <code>50052</code>)</td><td>Порт gRPC-сервера RWMS.</td></tr>
+              <tr><td><code>CLEANER_MODE</code></td><td><code>--mode</code></td><td>Нет</td><td><code>expired</code> (<code>expired</code> | <code>free_inactive</code>)</td><td>Режим чистки.</td></tr>
+              <tr><td><code>CLEANER_TIER</code></td><td><code>--tier</code></td><td>Нет</td><td><code>never_connected</code> (<code>never_connected</code> | <code>never_paid</code> | <code>all</code>)</td><td>Ступень выкатки для режима <code>expired</code>.</td></tr>
+              <tr><td><code>GRACE_DAYS</code></td><td><code>--grace-days</code></td><td>Нет</td><td><code>90</code> (мин. <code>45</code>)</td><td>Срок хранения после истечения (панель и БД).</td></tr>
+              <tr><td><code>EXPIRE_TOLERANCE_HOURS</code></td><td><code>--expire-tolerance-hours</code></td><td>Нет</td><td><code>24</code> (<code>0..168</code>)</td><td>Максимальное расхождение <code>expire_at</code> панели и БД.</td></tr>
+              <tr><td><code>RECENT_PAYMENT_DAYS</code></td><td><code>--recent-payment-days</code></td><td>Нет</td><td><code>14</code> (мин. <code>1</code>)</td><td>Окно защиты при недавних платёжных попытках/счетах.</td></tr>
+              <tr><td><code>MAX_DELETIONS</code></td><td><code>--max-deletions</code></td><td>Нет</td><td><code>25</code> (<code>1..1000</code>)</td><td>Лимит удалений за один запуск.</td></tr>
+              <tr><td><code>DELETE_PAUSE_SECONDS</code></td><td><code>--delete-pause-seconds</code></td><td>Нет</td><td><code>1.0</code> (&ge; <code>0</code>)</td><td>Пауза между кандидатами в партии.</td></tr>
+              <tr><td><code>MAX_CONSECUTIVE_FAILURES</code></td><td><code>--max-consecutive-failures</code></td><td>Нет</td><td><code>3</code> (мин. <code>1</code>)</td><td>Автоостановка при N ошибках подряд.</td></tr>
+              <tr><td><code>MAX_CANDIDATE_RATIO</code></td><td><code>--max-candidate-ratio</code></td><td>Нет</td><td><code>0.6</code> (<code>(0, 1]</code>)</td><td>Порог доли кандидатов для режима <code>expired</code>.</td></tr>
+              <tr><td><code>MAX_FREE_CANDIDATE_RATIO</code></td><td><code>--max-free-candidate-ratio</code></td><td>Нет</td><td><code>0.9</code> (<code>(0, 1]</code>)</td><td>Порог доли кандидатов для режима <code>free_inactive</code>.</td></tr>
+              <tr><td><code>MAX_ORPHAN_RATIO</code></td><td><code>--max-orphan-ratio</code></td><td>Нет</td><td><code>0.05</code> (<code>[0, 1]</code>)</td><td>Порог доли сирот (признак перепутанной БД/панели).</td></tr>
+              <tr><td><code>RATIO_MIN_SAMPLE</code></td><td><code>--ratio-min-sample</code></td><td>Нет</td><td><code>200</code> (мин. <code>1</code>)</td><td>Минимум просмотренных для срабатывания долевых предохранителей.</td></tr>
+              <tr><td><code>PAGE_SIZE</code></td><td><code>--page-size</code></td><td>Нет</td><td><code>500</code> (<code>1..1000</code>)</td><td>Размер страницы <code>StreamUsers</code>.</td></tr>
+              <tr><td><code>RWMS_TIMEOUT_SECONDS</code></td><td><code>--rwms-timeout-seconds</code></td><td>Нет</td><td><code>30.0</code> (&gt; <code>0</code>)</td><td>Таймаут перечитывания, <code>UpdateUser</code> и <code>DeleteUser</code>.</td></tr>
+              <tr><td><code>STREAM_TIMEOUT_SECONDS</code></td><td><code>--stream-timeout-seconds</code></td><td>Нет</td><td><code>60.0</code> (&gt; <code>0</code>)</td><td>Таймаут одной страницы <code>StreamUsers</code>.</td></tr>
+              <tr><td><code>FREE_SETTLE_SECONDS</code></td><td><code>--free-settle-seconds</code></td><td>Нет</td><td><code>180.0</code> (мин. <code>120.0</code>)</td><td>Пауза между фазой 1 и фазой 2 в <code>free_inactive</code>.</td></tr>
+              <tr><td><code>UNCERTAIN_CONFIRM_SECONDS</code></td><td><code>--uncertain-confirm-seconds</code></td><td>Нет</td><td><code>180.0</code> (факт. &ge; <code>2 × RWMS_TIMEOUT_SECONDS</code>)</td><td>Окно подтверждения неизвестного исхода под блокировкой <code>users</code>.</td></tr>
+              <tr><td><code>UNCERTAIN_QUARANTINE_HOURS</code></td><td><code>--uncertain-quarantine-hours</code></td><td>Нет</td><td><code>24.0</code> (мин. <code>1.0</code>)</td><td>Минимальный карантин записи <code>uncertain</code> до автоснятия.</td></tr>
+              <tr><td><code>STATE_PATH</code></td><td><code>--state-path</code></td><td>Нет</td><td><code>report/rw-cleaner-free-disabled.json</code></td><td>Путь к файлу состояния WAL (обязательно на постоянном томе).</td></tr>
+              <tr><td><code>REPORT_PATH</code></td><td><code>--report-path</code></td><td>Нет</td><td><code>report/rw-cleaner-&lt;mode&gt;-&lt;UTC&gt;.csv</code></td><td>Путь к CSV-отчёту запуска.</td></tr>
+              <tr><td><code>USERNAME_ALLOWLIST</code></td><td><code>--username-allowlist</code></td><td>Нет</td><td>пусто (все)</td><td>Список username через запятую (для канареек).</td></tr>
+              <tr><td><em>только CLI</em></td><td><code>--execute</code>, <code>--full-scan</code>, <code>--clear-uncertain UUID</code></td><td>Нет</td><td><code>False</code> / <code>False</code> / <code>[]</code></td><td>Через env не включаются! <code>--clear-uncertain</code> требует <code>--execute</code>.</td></tr>
+              <tr><td><code>RW_CLEANER_ALLOW_EXECUTE</code></td><td><em>(только <code>docker/run.sh</code>)</em></td><td>Нет</td><td>должно быть ровно <code>yes</code></td><td>Второй замок на сервере поверх <code>--execute</code>.</td></tr>
+              <tr><td><code>SUDO_USER</code></td><td><em>(читает ОС)</em></td><td>Нет</td><td>—</td><td>Логируется в <code>cleared_by</code> при <code>--clear-uncertain</code> для аудита.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ================================================================= -->
+      <!-- PAGE 05: END-TO-END FLOWS (6 INTERACTIVE TABS)                    -->
+      <!-- ================================================================= -->
+      <article class="page" id="p05" hidden>
+        <div class="page-meta">
+          <span class="tag gold">Часть II · Архитектура и контракты</span>
+          <span class="tag info">6 сквозных трасс + 2 SVG + Breakpoints</span>
+        </div>
+        <h1 tabindex="-1">Сквозные потоки кода (End-to-End Flows)</h1>
+        <p class="lead">
+          Полные трассы выполнения по реальным функциям и строкам <code>rw_cleaner/</code>. Переключай вкладки,
+          кликай по именам символов для перехода в Doxygen-каталог и используй готовые точки останова для отладки.
+        </p>
+
+        <div class="tabs">
+          <div class="tab-bar" role="tablist" aria-label="Сквозные потоки кода">
+            <button type="button" class="tab-btn active" data-tab="f1" role="tab">1. Старт, Preflight и Scan</button>
+            <button type="button" class="tab-btn" data-tab="f2" role="tab">2. Режим expired + Lock</button>
+            <button type="button" class="tab-btn" data-tab="f3" role="tab">3. free_inactive (2 фазы)</button>
+            <button type="button" class="tab-btn" data-tab="f4" role="tab">4. WAL, _confirm и краш</button>
+            <button type="button" class="tab-btn" data-tab="f5" role="tab">5. Карантин и DISABLED_SOFT</button>
+            <button type="button" class="tab-btn" data-tab="f6" role="tab">6. Восстановление из архива</button>
+          </div>
+
+          <!-- FLOW 1 -->
+          <div class="tab-panel active" data-panel="f1">
+            <h3>Поток 1 · Старт, блокировка, Preflight и перебор панели</h3>
+            <ol class="steps">
+              <li><strong>Вход и валидация:</strong> <code>main.py</code> → <a href="#p12" data-jump-symbol="main"><code>main()</code></a> → <a href="#p12" data-jump-symbol="parse_args"><code>parse_args()</code></a> проверяет жёсткие пределы (<code>GRACE_DAYS &ge; 45</code>, <code>MAX_DELETIONS 1..1000</code>, отказ на <code>--include-orphans</code>, <code>--clear-uncertain</code> требует <code>--execute</code>) и настраивает логгер <code>setup_logger("rw-cleaner.log")</code>.</li>
+              <li><strong>Изоляция БД и Advisory Lock:</strong> <a href="#p12" data-jump-symbol="run_from_config"><code>run_from_config()</code></a> при dry-run выставляет <code>execution_options={"postgresql_readonly": True}</code>, создаёт <a href="#p12" data-jump-symbol="RwmsClient"><code>RwmsClient</code></a> и вызывает <a href="#p12" data-jump-symbol="run_locked"><code>run_locked(AdvisoryLock(engine), cleaner)</code></a>. Если <code>pg_try_advisory_lock(0x6D695F72775F636C)</code> вернул <code>False</code> — немедленный выход <code>EXIT_LOCKED (3)</code>.</li>
+              <li><strong>Восстановление до всего остального:</strong> <a href="#p12" data-jump-symbol="Cleaner"><code>Cleaner.run()</code></a> сначала проверяет <code>clear_uncertain</code>, затем вызывает <code>_recover_disabled()</code>: в <code>--execute</code> берётся <code>flock</code> на <code>STATE_PATH</code>, читается JSON v1/v2/v3, перепроверяются все записи <code>uncertain</code>/<code>pending</code> и включаются обратно записи <code>entries</code>. Если остались <code>uncertain</code> или не удалось включить — стоп с кодом <code>6</code> до перебора панели.</li>
+              <li><strong>Runtime-настройки и Fail-Closed схема оплаты:</strong> <code>_load_settings()</code> читает <code>system_settings</code> (в <code>free_inactive</code> отсутствие <code>free_tier_external_squad_uuid</code> = <code>EXIT_CONFIG (2)</code>; <code>free_tier_inactive_days &lt; 30</code> поднимается до <code>30</code> с WARNING). Затем <code>_payment_schema_ready()</code> вызывает <a href="#p12" data-jump-symbol="payment_schema_problems"><code>payment_schema_problems()</code></a>: <code>SELECT &lt;all_columns&gt; LIMIT 0</code> по всем 14 моделям <code>PAYMENT_FACT_MODELS</code>. Ошибка любой таблицы → CRITICAL <code>AUTO-STOP</code> и <code>EXIT_AUTO_STOP (4)</code>.</li>
+              <li><strong>Курсорный перебор панели:</strong> <code>_scan()</code> итерирует <a href="#p12" data-jump-symbol="iter_panel_users"><code>iter_panel_users()</code></a> (<code>StreamUsers</code> с <code>status=EXPIRED</code> или <code>external_squad_uuid=&lt;FREE&gt;</code>), строит несекретный <a href="#p12" data-jump-symbol="PanelSnapshot"><code>PanelSnapshot</code></a>, читает <a href="#p12" data-jump-symbol="load_db_facts"><code>load_db_facts()</code></a> и применяет <code>_decide()</code>. После набора <code>MAX_DELETIONS</code> (и <code>scanned &ge; RATIO_MIN_SAMPLE</code>) без <code>--full-scan</code> цикл досрочно останавливается; лишние помечаются <code>over_cap</code>.</li>
+              <li><strong>Долевые предохранители:</strong> <code>_guards_pass()</code> при <code>scanned &ge; RATIO_MIN_SAMPLE</code> проверяет <code>orphans/scanned &gt; MAX_ORPHAN_RATIO (0.05)</code> и <code>candidates/scanned &gt; MAX_CANDIDATE_RATIO (0.6)</code> (или <code>MAX_FREE_CANDIDATE_RATIO (0.9)</code> в <code>free_inactive</code>). Сработал любой — <code>EXIT_AUTO_STOP (4)</code>, все <code>planned</code> становятся <code>not_run:&lt;stop_reason&gt;</code> в CSV-отчёте.</li>
+            </ol>
+            <div class="callout callout-cpp">
+              <div class="callout-title">Точки останова (Breakpoints)</div>
+              <p><code>rw_cleaner/cleanup.py:553</code> (<code>Cleaner.run</code>), <code>rw_cleaner/cleanup.py:530</code> (<code>_payment_schema_ready</code>), <code>rw_cleaner/cleanup.py:1066</code> (<code>_scan</code>), <code>rw_cleaner/cleanup.py:1132</code> (<code>_guards_pass</code>), <code>rw_cleaner/panel.py:140</code> (<code>iter_panel_users</code>).</p>
+            </div>
+          </div>
+
+          <!-- FLOW 2 -->
+          <div class="tab-panel" data-panel="f2">
+            <h3>Поток 2 · Режим <code>expired</code>: Архив → Блокировка <code>users</code> → WAL → <code>DeleteUser</code></h3>
+            <p>
+              Главная цель этого потока — исключить гонку с параллельным платежом/продлением и гарантировать, что ни одна подписка
+              не исчезнет из Remnawave без закоммиченного архива в <code>subscription_archives</code>.
+            </p>
+
+            <div class="diagram-box">
+              <svg viewBox="0 0 900 415" width="900" height="415" role="img" aria-label="Диаграмма последовательности безопасного удаления в режиме expired">
+                <defs>
+                  <marker id="seq-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--gold-deep)"/>
+                  </marker>
+                  <marker id="seq-info" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--info)"/>
+                  </marker>
+                  <marker id="seq-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--danger)"/>
+                  </marker>
+                  <marker id="seq-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ok)"/>
+                  </marker>
+                </defs>
+
+                <!-- Lifelines headers -->
+                <rect x="20" y="12" width="165" height="36" rx="7" fill="var(--gold)" stroke="var(--gold-deep)" stroke-width="1.6"/>
+                <text x="102" y="34" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="#171611">Cleaner (_process)</text>
+
+                <rect x="235" y="12" width="175" height="36" rx="7" fill="var(--info-bg)" stroke="var(--info)" stroke-width="1.5"/>
+                <text x="322" y="34" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">PostgreSQL</text>
+
+                <rect x="465" y="12" width="175" height="36" rx="7" fill="var(--warn-bg)" stroke="var(--gold-deep)" stroke-width="1.5"/>
+                <text x="552" y="34" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">STATE_PATH (WAL)</text>
+
+                <rect x="695" y="12" width="185" height="36" rx="7" fill="var(--danger-bg)" stroke="var(--danger)" stroke-width="1.5"/>
+                <text x="787" y="34" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">RWMS / Remnawave</text>
+
+                <!-- Lifelines vertical -->
+                <line x1="102" y1="48" x2="102" y2="398" stroke="var(--line-strong)" stroke-dasharray="4 4"/>
+                <line x1="322" y1="48" x2="322" y2="398" stroke="var(--line-strong)" stroke-dasharray="4 4"/>
+                <line x1="552" y1="48" x2="552" y2="398" stroke="var(--line-strong)" stroke-dasharray="4 4"/>
+                <line x1="787" y1="48" x2="787" y2="398" stroke="var(--line-strong)" stroke-dasharray="4 4"/>
+
+                <!-- Lock window highlight -->
+                <rect x="86" y="152" width="718" height="202" rx="8" fill="var(--danger-bg)" fill-opacity="0.35" stroke="var(--danger)" stroke-dasharray="5 3"/>
+                <text x="96" y="168" font-size="10.5" font-weight="700" font-family="var(--font-mono)" fill="var(--danger)">КРИТИЧЕСКАЯ СЕКЦИЯ: транзакция держит SELECT users WHERE id=:uid FOR UPDATE NOWAIT</text>
+
+                <!-- Step 1 -->
+                <path d="M 102 74 L 785 74" stroke="var(--info)" stroke-width="1.6" marker-end="url(#seq-info)"/>
+                <text x="115" y="69" font-size="11" font-family="var(--font-mono)" fill="var(--ink)">1. get_user_by_username_strict() → свежий UserResponse (uuid match)</text>
+
+                <!-- Step 2 -->
+                <path d="M 102 104 L 320 104" stroke="var(--info)" stroke-width="1.6" marker-end="url(#seq-info)"/>
+                <text x="115" y="99" font-size="11" font-family="var(--font-mono)" fill="var(--ink)">2. load_db_facts() + _decide() — повторно</text>
+
+                <!-- Step 3 -->
+                <path d="M 102 134 L 320 134" stroke="var(--gold-deep)" stroke-width="1.8" marker-end="url(#seq-gold)"/>
+                <text x="115" y="129" font-size="11" font-weight="700" font-family="var(--font-mono)" fill="var(--warn)">3. _ensure_archive(): INSERT subscription_archives + COMMIT</text>
+
+                <!-- Step 4 -->
+                <path d="M 102 192 L 320 192" stroke="var(--danger)" stroke-width="1.8" marker-end="url(#seq-danger)"/>
+                <text x="115" y="187" font-size="11" font-family="var(--font-mono)" fill="var(--ink)">4. lock_user_query(uid) [55P03 → skip + abort archive]</text>
+
+                <!-- Step 5 -->
+                <path d="M 102 222 L 785 222" stroke="var(--info)" stroke-width="1.6" marker-end="url(#seq-info)"/>
+                <text x="115" y="217" font-size="11" font-family="var(--font-mono)" fill="var(--ink)">5. strict reread + same_credentials(archive) + load_db_facts() + _decide()</text>
+
+                <!-- Step 6 -->
+                <path d="M 102 254 L 550 254" stroke="var(--gold-deep)" stroke-width="1.8" marker-end="url(#seq-gold)"/>
+                <text x="115" y="249" font-size="11" font-weight="700" font-family="var(--font-mono)" fill="var(--warn)">6. _write_ahead(op=delete, state=pending) + fsync</text>
+
+                <!-- Step 7 -->
+                <path d="M 102 288 L 785 288" stroke="var(--danger)" stroke-width="2" marker-end="url(#seq-danger)"/>
+                <text x="115" y="283" font-size="11" font-weight="700" font-family="var(--font-mono)" fill="var(--danger)">7. DeleteUser(panel_uuid) [неясный исход → _confirm() под блокировкой!]</text>
+
+                <!-- Step 8 -->
+                <path d="M 102 318 L 550 318" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#seq-ok)"/>
+                <text x="115" y="313" font-size="11" font-family="var(--font-mono)" fill="var(--ok)">8. is_deleted=true (или подтверждено _confirm) → _drop_uncertain()</text>
+
+                <!-- Step 9 -->
+                <path d="M 102 346 L 320 346" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#seq-ok)"/>
+                <text x="115" y="341" font-size="11" font-family="var(--font-mono)" fill="var(--ok)">9. session.commit() — снимает блокировку users (ничего не пишет)</text>
+
+                <!-- Note at bottom -->
+                <rect x="20" y="366" width="860" height="36" rx="6" fill="var(--surface-subtle)" stroke="var(--line-strong)"/>
+                <text x="450" y="388" text-anchor="middle" font-size="10.3" font-family="var(--font-mono)" fill="var(--ink-2)">Сбой на шагах 4–6 ДО DeleteUser (архив этого запуска) → _close_aborted_archive (restored_by="rw-cleaner:aborted")</text>
+              </svg>
+              <div class="diagram-caption">Порядок операций <code>Cleaner._process()</code> → <code>Cleaner._delete_under_lock()</code>: параллельное продление либо отменяет удаление до <code>DeleteUser</code>, либо ждёт <code>COMMIT</code> и восстанавливает подписку из архива.</div>
+            </div>
+
+            <ol class="steps">
+              <li><strong>Предварительное перечитывание:</strong> <code>_process()</code> строго перечитывает панель (<code>get_user_by_username_strict</code>), проверяет совпадение <code>uuid</code> и заново вызывает <a href="#p12" data-jump-symbol="load_db_facts"><code>load_db_facts()</code></a> + <a href="#p12" data-jump-symbol="decide_expired"><code>decide_expired()</code></a>.</li>
+              <li><strong>Архивирование до удаления:</strong> <code>_ensure_archive()</code> ищет открытый архив (<code>open_archive_query</code>). Если он есть (после сбоя прошлого запуска), проверяются <code>user_id</code> и <a href="#p12" data-jump-symbol="same_credentials"><code>same_credentials()</code></a>; расхождение → <a href="#p12" data-jump-symbol="ArchiveMismatchError"><code>ArchiveMismatchError</code></a> (CRITICAL, пропуск <code>open_archive_mismatch</code>, НЕ входит в серию ошибок). Иначе — <code>build_archive()</code> и отдельный <code>COMMIT</code>.</li>
+              <li><strong>Блокировка и финальная проверка:</strong> <code>_delete_under_lock()</code> открывает новую транзакцию, берёт <a href="#p12" data-jump-symbol="lock_user_query"><code>lock_user_query(user_id)</code></a> (<code>FOR UPDATE NOWAIT</code>), ещё раз строго перечитывает панель, проверяет, что архив всё ещё открыт и совпадает с панелью, перечитывает БД и повторяет <code>_decide()</code>.</li>
+              <li><strong>Закрытие прерванного архива:</strong> если на шаге 3 удаление отменено <em>до</em> <code>DeleteUser</code> (строка занята, оплатил, появился тег, расхождение), а архив создан <strong>этим</strong> запуском (<code>not reused</code>) и причина не <code>gone_from_panel</code> — <code>_close_aborted_archive()</code> отдельной транзакцией проставляет <code>restored_at=now</code>, <code>restored_by="rw-cleaner:aborted"</code>. Переиспользованный архив и архив после вызова <code>DeleteUser</code> не закрываются никогда.</li>
+              <li><strong>WAL + DeleteUser + снятие блокировки:</strong> <code>_write_ahead(state="pending")</code> → <code>rwms.delete_user(uuid)</code> → при подтверждении <code>_drop_uncertain()</code> → <code>session.commit()</code> (снимает блокировку) → лог <code>deleted ... confirmed_by=rpc|reread</code>.</li>
+            </ol>
+            <div class="callout callout-cpp">
+              <div class="callout-title">Точки останова (Breakpoints)</div>
+              <p><code>rw_cleaner/cleanup.py:1689</code> (<code>_ensure_archive</code>), <code>rw_cleaner/cleanup.py:1716</code> (<code>_process</code>), <code>rw_cleaner/cleanup.py:1787</code> (<code>_recheck_under_lock</code>), <code>rw_cleaner/cleanup.py:1857</code> (<code>_close_aborted_archive</code>), <code>rw_cleaner/cleanup.py:1925</code> (<code>_delete_under_lock</code>).</p>
+            </div>
+          </div>
+
+          <!-- FLOW 3 -->
+          <div class="tab-panel" data-panel="f3">
+            <h3>Поток 3 · Режим <code>free_inactive</code>: двухфазное удаление (DISABLED → пауза → Delete / Re-enable)</h3>
+            <p>
+              Панель Remnawave обновляет <code>online_at</code> и счётчики трафика с задержкой и не имеет условного удаления.
+              Поэтому <code>_execute_two_phase()</code> сначала переводит всю партию в <code>DISABLED</code>, выдерживает паузу
+              <code>FREE_SETTLE_SECONDS</code> (180 с, минимум 120 с) один раз на партию и проверяет, не проявилась ли активность.
+            </p>
+            <ol class="steps">
+              <li><strong>Фаза 1 (<code>_disable_free</code> → <code>_disable_under_lock</code>):</strong> для каждого кандидата партии — строгое перечитывание и решение без блокировки, затем под <code>FOR UPDATE NOWAIT</code> — повторное перечитывание панели/БД, <code>_write_ahead(op=disable, state=pending)</code> и <code>UpdateUser(uuid, status=DISABLED)</code> (строго 2 поля!).</li>
+              <li><strong>Атомарный переход в <code>entries</code>:</strong> получив подтверждённый <code>DISABLED</code> (по RPC или <code>_confirm</code>), вызывается <code>_convert_disable()</code> → <a href="#p12" data-jump-symbol="DisabledState"><code>DisabledState.confirm_disable()</code></a>: одной атомарной записью файла удаляется <code>pending</code> и создаётся <code>DisabledEntry</code>. В памяти сохраняется <a href="#p12" data-jump-symbol="Phase1"><code>Phase1(entry, panel.activity_fingerprint())</code></a> (6 полей: <code>online_at</code>, <code>first_connected_at</code>, <code>lifetime_traffic_bytes</code>, <code>used_traffic_bytes</code>, <code>sub_last_opened_at</code>, <code>last_traffic_reset_at</code>).</li>
+              <li><strong>Единая пауза на партию:</strong> если фаза 1 завершилась без автоостановки и есть отключённые подписки, вызывается <code>await self._sleep(cfg.free_settle_seconds)</code> (один раз на всю партию).</li>
+              <li><strong>Фаза 2 (<code>_phase2</code> → <code>_process(..., phase1)</code>):</strong> <code>_phase2_view()</code> требует, чтобы статус оставался <code>DISABLED</code> (иначе <code>status_changed_since_disable</code>) и <code>activity_fingerprint()</code> не изменился (иначе <code>activity_since_disable</code>), после чего подменяет статус в снимке на <code>ACTIVE</code> для прогона <a href="#p12" data-jump-symbol="decide_free_inactive"><code>decide_free_inactive()</code></a>. Архив пишется с <code>reason="free_inactive"</code> и <code>panel_status="ACTIVE"</code>. После успешного <code>DeleteUser</code> запись убирается из <code>entries</code>.</li>
+              <li><strong>Обратное включение и <code>finally</code>:</strong> если в фазе 2 подписка не удалена (любая причина: активность, продление, ошибка, <code>delete_uncertain</code>), а также для всех оставшихся <code>entries</code> в <code>finally: await self._reenable_leftovers()</code> вызывается <code>_reenable()</code>: до 5 попыток взять <code>FOR UPDATE NOWAIT</code>, строгое перечитывание, проверка отсутствия <code>user_blocks</code> (иначе <code>kept_disabled_blocked</code>) и <code>UpdateUser(uuid, status=ACTIVE)</code>.</li>
+            </ol>
+            <div class="callout callout-cpp">
+              <div class="callout-title">Точки останова (Breakpoints)</div>
+              <p><code>rw_cleaner/cleanup.py:482</code> (<code>_phase2_view</code>), <code>rw_cleaner/cleanup.py:1244</code> (<code>_execute_two_phase</code>), <code>rw_cleaner/cleanup.py:1310</code> (<code>_disable_under_lock</code>), <code>rw_cleaner/cleanup.py:1497</code> (<code>_phase2</code>), <code>rw_cleaner/cleanup.py:1520</code> (<code>_reenable</code>).</p>
+            </div>
+          </div>
+
+          <!-- FLOW 4 -->
+          <div class="tab-panel" data-panel="f4">
+            <h3>Поток 4 · Write-Ahead журнал (<code>pending</code> → <code>uncertain</code>), подтверждение и отказы</h3>
+            <p>
+              У Remnawave нельзя отменить принятый, но застрявший в очереди запрос. Поэтому «не получили ответ» никогда не трактуется
+              как «не применилось».
+            </p>
+
+            <div class="diagram-box">
+              <svg viewBox="0 0 900 285" width="900" height="285" role="img" aria-label="Автомат состояний Write-Ahead журнала rw-cleaner">
+                <defs>
+                  <marker id="st-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--gold-deep)"/>
+                  </marker>
+                  <marker id="st-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ok)"/>
+                  </marker>
+                  <marker id="st-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--danger)"/>
+                  </marker>
+                </defs>
+
+                <!-- PENDING -->
+                <rect x="24" y="96" width="215" height="82" rx="10" fill="var(--gold)" stroke="var(--gold-deep)" stroke-width="2"/>
+                <text x="131" y="122" text-anchor="middle" font-size="13" font-weight="700" font-family="var(--font-mono)" fill="#171611">state = "pending"</text>
+                <text x="131" y="142" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="#4f3e00">fsync ДО Delete / Disable</text>
+                <text x="131" y="160" text-anchor="middle" font-size="10.2" font-family="var(--font-mono)" fill="#4f3e00">Не записалось → RPC не шлём</text>
+
+                <!-- CONFIRMED DELETE / ENTRIES -->
+                <rect x="330" y="18" width="245" height="72" rx="10" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.6"/>
+                <text x="452" y="42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-mono)" fill="var(--ok)">Подтверждённый исход</text>
+                <text x="452" y="61" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">DELETE → удалить запись из WAL</text>
+                <text x="452" y="77" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">DISABLE → confirm_disable() → entries</text>
+
+                <!-- UNCERTAIN -->
+                <rect x="330" y="176" width="245" height="92" rx="10" fill="var(--danger-bg)" stroke="var(--danger)" stroke-width="1.8"/>
+                <text x="452" y="200" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-mono)" fill="var(--danger)">state = "uncertain"</text>
+                <text x="452" y="218" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">таймаут / None / False / exc /</text>
+                <text x="452" y="233" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">CancelledError / SIGKILL (pending)</text>
+                <text x="452" y="253" text-anchor="middle" font-size="10.5" font-weight="700" font-family="var(--font-mono)" fill="var(--danger)">EXIT_UNCERTAIN (6) · стоп мутаций</text>
+
+                <!-- RESOLVED -->
+                <rect x="665" y="176" width="215" height="92" rx="10" fill="var(--surface-subtle)" stroke="var(--line-strong)" stroke-width="1.6"/>
+                <text x="772" y="200" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">Снятие записи</text>
+                <text x="772" y="220" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">1. Карантин ≥ 24 ч +</text>
+                <text x="772" y="235" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-2)">безопасное _observe()</text>
+                <text x="772" y="254" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--warn)">2. --clear-uncertain --execute</text>
+
+                <!-- Arrows -->
+                <path d="M 239 120 L 328 58" fill="none" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#st-ok)"/>
+                <text x="242" y="75" font-size="10.2" font-family="var(--font-mono)" fill="var(--ok)">ok (RPC)</text>
+
+                <path d="M 239 156 L 328 214" fill="none" stroke="var(--danger)" stroke-width="1.8" marker-end="url(#st-danger)"/>
+                <text x="215" y="208" font-size="10.2" font-family="var(--font-mono)" fill="var(--danger)">исход неясен</text>
+
+                <path d="M 452 176 L 452 92" fill="none" stroke="var(--ok)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#st-ok)"/>
+                <text x="462" y="138" font-size="10.2" font-family="var(--font-mono)" fill="var(--ok)">_confirm() под</text>
+                <text x="462" y="152" font-size="10.2" font-family="var(--font-mono)" fill="var(--ok)">блокировкой users</text>
+
+                <path d="M 575 222 L 663 222" fill="none" stroke="var(--gold-deep)" stroke-width="1.8" marker-end="url(#st-gold)"/>
+                <text x="619" y="213" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--warn)">recheck</text>
+              </svg>
+              <div class="diagram-caption">Жизненный цикл записи в журнале упреждающей записи (<code>rw_cleaner/state.py</code> + <code>rw_cleaner/cleanup.py</code>).</div>
+            </div>
+
+            <ol class="steps">
+              <li><strong>Упреждающая запись:</strong> <code>_write_ahead(record)</code> пишет <code>UncertainEntry(state="pending")</code> через <code>fsync</code> до вызова <code>DeleteUser</code> / <code>UpdateUser(DISABLED)</code>. Ошибка записи (<code>OSError</code>) → RPC не отправляется, архив текущего запуска закрывается, остановка <code>stop_reason=state_write_failed</code> (код <code>1</code>).</li>
+              <li><strong>Неизвестный исход и подтверждение под блокировкой:</strong> если RPC вернул <code>None</code>, <code>is_deleted=False</code>, неожиданный статус или бросил исключение — немедленно вызывается <code>_mark_uncertain(record)</code> (чтобы запись выжила, даже если процесс убьют во время ожидания), а затем <code>_confirm()</code>, <strong>не отпуская <code>FOR UPDATE NOWAIT</code></strong>, опрашивает <code>get_user_by_username_strict()</code> каждые <code>2.0 с</code> в пределах <code>confirm_bound = max(UNCERTAIN_CONFIRM_SECONDS, 2 × RWMS_TIMEOUT_SECONDS)</code>.</li>
+              <li><strong>Исход подтвердился при перечитывании:</strong> для <code>DELETE</code> подписка пропала (или сменился <code>uuid</code>) → <code>confirmed_by="reread"</code>, запись убирается; для <code>DISABLE</code> статус <code>DISABLED</code> → атомарный <code>confirm_disable()</code>; если при <code>DISABLE</code> подписка пропала → <code>skipped:gone_after_disable</code> и запись убирается.</li>
+              <li><strong>Исход не прояснился:</strong> CRITICAL <code>DELETE UNCERTAIN</code> / <code>DISABLE UNCERTAIN</code>, остановка всей партии, код <code>6</code>; в <code>free_inactive</code> подписка дополнительно включается обратно (если она ещё на месте), а оставшиеся в партии включаются в <code>finally</code>.</li>
+              <li><strong>Прерывание и жёсткий краш:</strong> при <code>asyncio.CancelledError</code> / <code>KeyboardInterrupt</code> / <code>SystemExit</code> срабатывает <code>_interrupted()</code> (<code>state="uncertain"</code>, <code>stop_reason="interrupted"</code>, код <code>6</code>, исключение пробрасывается). При <code>SIGKILL</code>/OOM на диске остаётся <code>state="pending"</code>, которую следующий запуск логирует как CRITICAL <code>write-ahead record left PENDING by an interrupted run</code> и обрабатывает идентично <code>uncertain</code>.</li>
+            </ol>
+            <div class="callout callout-cpp">
+              <div class="callout-title">Точки останова (Breakpoints)</div>
+              <p><code>rw_cleaner/cleanup.py:965</code> (<code>_write_ahead</code>), <code>rw_cleaner/cleanup.py:979</code> (<code>_mark_uncertain</code>), <code>rw_cleaner/cleanup.py:1015</code> (<code>_interrupted</code>), <code>rw_cleaner/cleanup.py:2063</code> (<code>_confirm</code>), <code>rw_cleaner/state.py:239</code> (<code>confirm_disable</code>).</p>
+            </div>
+          </div>
+
+          <!-- FLOW 5 -->
+          <div class="tab-panel" data-panel="f5">
+            <h3>Поток 5 · Перепроверка <code>uncertain</code>, случай <code>DISABLED_SOFT</code> и <code>--clear-uncertain</code></h3>
+            <ol class="steps">
+              <li><strong>Остановка новых мутаций:</strong> пока в <code>STATE_PATH</code> есть хотя бы одна запись <code>uncertain</code>/<code>pending</code>, любой запуск с <code>--execute</code> выполняет только <code>_recheck_uncertain()</code> + восстановление <code>entries</code> и выходит с кодом <code>6</code> (<code>stop_reason=uncertain_pending</code>), не запуская <code>StreamUsers</code>. Dry-run ничего не меняет, но тоже выходит с кодом <code>6</code> и пишет ERROR.</li>
+              <li><strong>Перепроверка <code>op=disable</code> (<code>_recheck_uncertain_disable</code>):</strong>
+                <ul>
+                  <li><code>UNREADABLE</code> → запись не снимается никогда (даже после карантина).</li>
+                  <li>Не <code>DISABLED</code> (например, <code>ACTIVE</code>) → запись остаётся до конца карантина (текущий <code>ACTIVE</code> не гарантирует, что запоздавший запрос не придёт позже).</li>
+                  <li><code>DISABLED</code> → запоздавший запрос дошёл! Вызывается <code>_reenable(..., keep_soft_disabled=True)</code>: без <code>user_blocks</code> и с <code>autopay_allow != False</code> подписка включается обратно в <code>ACTIVE</code>; при <code>user_blocks</code> остаётся <code>DISABLED</code> (<code>DISABLED_BLOCKED</code>, безопасно снять после карантина).</li>
+                  <li><strong>Особый случай <code>DISABLED_SOFT</code> (<code>DISABLED</code> + <code>autopay_allow=False</code>):</strong> такой флаг ставит и админская кнопка «Отключить подписку» (без <code>user_blocks</code>), и обычная отмена автоплатежа (<code>/stopautopay</code>, <code>/set-trial-hour</code>, отмена клиентом). Инструмент <strong>не гадает</strong>: подписку не включает, пишет CRITICAL с инструкцией проверить <code>event_logs</code> (<code>autopay_stopped_by_admin</code> с <code>payload.action=subscription_disabled</code>) и <strong>не снимает запись даже после карантина</strong> до решения оператора.</li>
+                </ul>
+              </li>
+              <li><strong>Перепроверка <code>op=delete</code> (<code>_recheck_uncertain_delete</code>):</strong> если подписка пропала (<code>GONE</code>/<code>UUID_CHANGED</code>), проверяется <code>users.expire_at &gt; now</code> и наличие открытого архива: не активен в БД → WARNING (цель достигнута); активен + есть архив → ERROR (напоминание проверить <code>user-notify</code> heal); активен без архива → CRITICAL (ручное восстановление).</li>
+              <li><strong>Автоматическое снятие после карантина:</strong> если <code>started_at</code> валиден, <code>now - started_at &ge; UNCERTAIN_QUARANTINE_HOURS (24ч)</code> и текущее наблюдение <code>safe=True</code> — запись снимается (<code>uncertain record dropped after quarantine</code>). Если сняты все — запуск сразу продолжает обычную работу.</li>
+              <li><strong>Ручное снятие (<code>--clear-uncertain &lt;uuid&gt; --execute</code>):</strong> <code>_clear_uncertain()</code> убирает указанные UUID из <code>STATE_PATH</code>, логирует WARNING с полной записью, <a href="#p12" data-jump-symbol="operator_name"><code>operator_name()</code></a> (включая <code>SUDO_USER</code>) и временем <code>cleared_at</code>, и выходит без сканирования панели.</li>
+            </ol>
+            <div class="callout callout-cpp">
+              <div class="callout-title">Точки останова (Breakpoints)</div>
+              <p><code>rw_cleaner/cleanup.py:782</code> (<code>_recheck_uncertain</code>), <code>rw_cleaner/cleanup.py:855</code> (<code>_recheck_uncertain_disable</code>), <code>rw_cleaner/cleanup.py:921</code> (<code>_recheck_uncertain_delete</code>), <code>rw_cleaner/cleanup.py:1032</code> (<code>_clear_uncertain</code>), <code>rw_cleaner/cleanup.py:1622</code> (<code>_reenable_locked</code>).</p>
+            </div>
+          </div>
+
+          <!-- FLOW 6 -->
+          <div class="tab-panel" data-panel="f6">
+            <h3>Поток 6 · Обратимое восстановление подписки из архива (контракт с соседними сервисами)</h3>
+            <p>
+              Хотя <code>rw-cleaner</code> только <em>создаёт</em> архив, вся безопасность удаления опирается на единый протокол
+              восстановления из <code>common/subscription_archive.py</code>, встроенный во все сервисы экосистемы.
+            </p>
+            <ol class="steps">
+              <li><strong>Условие архивируемости при отборе:</strong> <a href="#p12" data-jump-symbol="snapshot_from_proto"><code>snapshot_from_proto()</code></a> вызывает <code>panel_user_restorable(user)</code> → <code>credentials_restorable()</code> проверяет формат <code>short_uuid</code> (<code>^[a-zA-Z0-9_-]{6,48}$</code>), валидный UUID для <code>vless_uuid</code> и длину <code>8..32</code> для <code>trojan_password</code> / <code>ss_password</code>. Невалидные — пропуск <code>not_restorable</code>.</li>
+              <li><strong>Создание архива:</strong> <code>build_archive()</code> сохраняет в <a href="#p12" data-jump-symbol="SubscriptionArchive"><code>subscription_archives</code></a> ключи, <code>short_uuid</code>, <code>panel_created_at</code>, <code>panel_expire_at</code>, <code>panel_status</code>, отряды, лимиты, <code>tag</code> и <code>reason</code> (<code>expired_retention</code> или <code>free_inactive</code>). Уникальный частичный индекс по <code>username WHERE restored_at IS NULL</code> гарантирует не более одного открытого архива.</li>
+              <li><strong>Возврат пользователя:</strong> пользователь оплачивает подписку (бот / сайт / <code>payment</code> / <code>yk-recurrent</code>), получает бонус, переходит на free-тариф или срабатывает сверка <code>user-notify</code> (heal «активна в БД, но <code>NOT_FOUND</code> в панели»).</li>
+              <li><strong>Восстановление с теми же ключами:</strong> сервис-потребитель выполняет <code>open_archive_query(username)</code> (<code>FOR UPDATE</code>), подставляет <code>short_uuid</code>, <code>vless_uuid</code>, <code>trojan_password</code>, <code>ss_password</code>, <code>created_at</code> и <code>tag</code> в <code>AddUserRequest</code> через <code>apply_archive()</code>, вызывает <code>RWMS.AddUser</code> и фиксирует <code>mark_restored(archive, by=...)</code> в той же транзакции.</li>
+              <li><strong>Результат для клиента:</strong> установленные конфиги в Happ, v2rayTun и приложении Monkey Island продолжают работать без переподключения и новой ссылки.</li>
+            </ol>
+            <div class="callout callout-cpp">
+              <div class="callout-title">Точки останова (Breakpoints)</div>
+              <p><code>common/subscription_archive.py:66</code> (<code>credentials_restorable</code>), <code>common/subscription_archive.py:86</code> (<code>build_archive</code>), <code>common/subscription_archive.py:143</code> (<code>apply_archive</code>), <code>common/subscription_archive.py:180</code> (<code>mark_restored</code>).</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================= -->
+      <!-- PAGE 06: DEFENSE-IN-DEPTH & DOMAIN SAFETY LOGIC                   -->
+      <!-- ================================================================= -->
+      <article class="page" id="p06" hidden>
+        <div class="page-meta">
+          <span class="tag danger">Критичная доменная логика</span>
+          <span class="tag gold">10 уровней консервативной защиты</span>
+        </div>
+        <h1 tabindex="-1">Эшелонированная защита, платёжные шлюзы и идемпотентность</h1>
+        <p class="lead">
+          Вся архитектура <code>rw-cleaner</code> подчинена одному принципу: <strong>ложный пропуск бесплатен, ложное удаление
+          живой подписки — критический инцидент</strong>. Ниже разобраны все уровни защиты строго по реальному коду
+          <code>rw_cleaner/rules.py</code>, <code>rw_cleaner/cleanup.py</code>, <code>rw_cleaner/state.py</code> и <code>rw_cleaner/report.py</code>.
+        </p>
+
+        <h2>Уровни 1–3 · Dry-run, Fail-Closed схема и Retention / расхождения PG ↔ RWMS</h2>
+        <div class="card-grid">
+          <div class="card">
+            <h4>1. Двойной замок dry-run</h4>
+            <p style="font-size:14px;margin:0">Без <code>--execute</code> соединение с PG открывается с <code>postgresql_readonly=True</code> (БД сама отвергнет любую запись), панель только читается, <code>STATE_PATH</code> не меняется. Переменная <code>EXECUTE=true</code> игнорируется; серверный <code>./run.sh</code> требует ещё и <code>RW_CLEANER_ALLOW_EXECUTE=yes</code>.</p>
+          </div>
+          <div class="card">
+            <h4>2. Fail-Closed схема оплаты</h4>
+            <p style="font-size:14px;margin:0">До <code>StreamUsers</code> <a href="#p12" data-jump-symbol="payment_schema_problems"><code>payment_schema_problems()</code></a> делает <code>SELECT &lt;all_cols&gt; LIMIT 0</code> по всем 14 таблицам <code>PAYMENT_FACT_MODELS</code>. Не читается хоть одна (миграция не применена) — <code>EXIT_AUTO_STOP (4)</code>, <code>payment_schema_unreadable</code>. «Нет таблицы» никогда не путается с «нет оплат».</p>
+          </div>
+          <div class="card">
+            <h4>3. Retention и расхождения PG ↔ RWMS</h4>
+            <p style="font-size:14px;margin:0"><code>GRACE_DAYS</code> = 90 (жёсткий пол <code>45</code> &gt; 30 дн. win-back + 48 ч оффер) проверяется <strong>и в панели, и в БД</strong>. Если <code>users.expire_at &ge; now</code> → <code>db_user_active</code>; расхождение сроков &gt; <code>24ч</code> → <code>expire_mismatch</code>; нет строки <code>users</code> → <code>local_user_not_found</code> / <code>orphan_identity_match</code> (сироты не удаляются никогда). Любое расхождение = <strong>skip + log</strong>.</p>
+          </div>
+        </div>
+
+        <h2>Уровень 4 · Защита активных, пробных, оплаченных, Stars и всех 6 платёжных шлюзов</h2>
+        <p>
+          Активные и пробные пользователи защищены сразу тремя независимыми проверками: статусом в панели (<code>ACTIVE</code>/<code>DISABLED</code>/<code>LIMITED</code>
+          не проходят фильтр <code>EXPIRED</code>), сроком <code>panel.expire_at &ge; cutoff</code> и сроком <code>users.expire_at &ge; now</code>
+          (<code>db_user_active</code> в <code>expired</code> и <code>db_paid_time_active</code> в <code>free_inactive</code>).
+          Дополнительно <a href="#p12" data-jump-symbol="load_db_facts"><code>load_db_facts()</code></a> собирает историю оплат,
+          недавнюю активность и автоплатежи по всем <strong>6 платёжным шлюзам</strong> + счетам бота:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Шлюз / источник</th>
+                <th>«Платил когда-либо» (<code>ever_paid</code> — защита ступеней <code>never_*</code>)</th>
+                <th>«Недавняя / незавершённая активность» (<code>recent_payment</code> — защита ВСЕХ ступеней, включая <code>all</code> и <code>free_inactive</code>)</th>
+                <th>Автоплатёж / подписка (<code>has_recurrent</code> — защита ВСЕХ ступеней и режимов)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ЮKassa</strong><br><code>yk_payments</code><br><code>yk_recurrent_payments</code></td>
+                <td><code>status IN ('succeeded', 'refunded')</code> (даже возврат = платил!)</td>
+                <td>Любая строка <code>yk_payments</code> с <code>created_at &ge; now - 14d</code> → <code>recent_yk_payment</code></td>
+                <td>Строка в <code>yk_recurrent_payments</code> (через <code>autopay_exists_clause</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>WATA</strong><br><code>wata_invoices</code><br><code>wata_transactions</code></td>
+                <td><code>transaction_status IN ('Paid', 'PartiallyRefunded', 'Refunded')</code></td>
+                <td><code>creation_time &ge; cutoff</code> или ещё не истёкший счёт <code>expiration_datetime &ge; now</code> → <code>recent_wata_invoice</code></td>
+                <td>— (разовые счета)</td>
+              </tr>
+              <tr>
+                <td><strong>CloudPayments</strong><br><code>cp_payments</code><br><code>cp_recurrent_payments</code></td>
+                <td><code>status IN ('Completed', 'Refunded', 'PartiallyRefunded')</code></td>
+                <td>Любой статус по <code>created_at</code> или <code>captured_at &ge; cutoff</code> → <code>recent_cp_payment</code>; + счета из бота в <code>event_logs</code>!</td>
+                <td>Строка в <code>cp_recurrent_payments</code></td>
+              </tr>
+              <tr>
+                <td><strong>PayAnyWay (МОНЕТА)</strong><br><code>paw_payments</code><br><code>paw_recurrent_payments</code></td>
+                <td><code>status IN ('Completed', 'Refunded', 'PartiallyRefunded')</code></td>
+                <td>Любой статус по <code>created_at</code>/<code>captured_at &ge; cutoff</code> → <code>recent_paw_payment</code>; <strong>+ бессрочно</strong> <a href="#p12" data-jump-symbol="paw_money_moved_unrecorded"><code>paw_money_moved_unrecorded</code></a> (есть отметка сайта <code>money_moved_at</code> без строки <code>paw_payments</code>)</td>
+                <td>Строка в <code>paw_recurrent_payments</code></td>
+              </tr>
+              <tr>
+                <td><strong>Cashera</strong><br><code>cashera_payments</code><br><code>cashera_subscriptions</code></td>
+                <td><code>status IN ('paid', 'refunded', 'chargeback')</code> или <code>credited_at IS NOT NULL</code></td>
+                <td><code>created_at</code>/<code>paid_at</code>/<code>credited_at</code>/<code>refunded_at &ge; cutoff</code>, <strong>или бессрочно</strong>: статус не финальный, <code>paid</code> без <code>credited_at</code>, <code>paid</code> с <code>refund_requested_at</code>, либо <code>effects_pending=True</code> → <code>recent_cashera_payment</code></td>
+                <td><code>cashera_live_clause</code>: любая строка <code>cashera_subscriptions</code> со статусом не в <code>('failed', 'cancelled')</code> — защищает даже неподтверждённые соглашения и отмену до подтверждения провайдером</td>
+              </tr>
+              <tr>
+                <td><strong>Telegram Stars</strong><br><code>stars_orders</code><br><code>stars_charges</code></td>
+                <td><code>status IN ('paid', 'refunded')</code> или <code>credited_at IS NOT NULL</code> (<a href="#p12" data-jump-symbol="last_successful_payment"><code>last_successful_payment</code></a>)</td>
+                <td><a href="#p12" data-jump-symbol="stars_activity"><code>stars_activity()</code></a> (без зависимости от env бота/продаж!): недавние <code>paid_at</code>/<code>credited_at</code>/<code>refunded_at</code>, активный <code>period_end &gt; now</code>, любой статус вне <code>('paid','refunded')</code>, <code>paid</code> без <code>credited_at</code>, <code>refunded</code> без <code>refunded_at</code>, <code>refund_requested_at</code> без <code>refunded_at</code>, <code>effects_pending=True</code> (<code>recent_stars_payment</code>); или заказ <code>created_at &ge; cutoff</code> / <code>expires_at &gt; now</code> / <code>paid_until &gt; now</code> (<code>recent_stars_order</code>)</td>
+                <td><a href="#p12" data-jump-symbol="stars_subscription"><code>stars_subscription()</code></a>: <code>recurring=True</code> и <code>cancelled_at IS NULL</code> при наличии <code>first_charge</code> либо активного pre-checkout (<code>checkout_id IS NOT NULL &amp; expires_at &gt; now</code>). Защищает и в статусе запрошенной, но не подтверждённой отмены (<code>cancel_requested_at</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Попытки сайта и счета бота</strong><br><code>website_payment_attempts</code><br><code>event_logs</code></td>
+                <td>—</td>
+                <td><code>WebsitePaymentAttempt.created_at &ge; cutoff</code> → <code>recent_website_payment_attempt</code>.<br><code>EventLog.event_type.startswith("create_invoice", autoescape=True)</code> за 14 дн. → <code>recent_bot_invoice</code> (единственный след счёта CP в боте до Pay; <code>autoescape=True</code> не даёт <code>_</code> стать wildcard в SQL <code>LIKE</code>)</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Уровни 5–7 · Ступени выкатки, нетиповые состояния и защита <code>free_inactive</code></h2>
+        <ul>
+          <li><strong>Ступени режима <code>expired</code> (<code>--tier</code>):</strong>
+            <code>never_connected</code> (по умолчанию: нет <code>first_connected</code>, нет <code>online_at</code>, <code>lifetime_traffic_bytes == 0</code> и <code>not ever_paid</code>) →
+            <code>never_paid</code> (подключался, но <code>not ever_paid</code>) →
+            <code>all</code> (включая плативших ранее). Все остальные правила безопасности действуют одинаково на всех трёх ступенях!
+          </li>
+          <li><strong>Защита пометки владельца и переходных состояний:</strong>
+            любой непустой <code>tag</code> → <code>owner_tagged</code> (проверяется самым первым после allowlist и identity);
+            строка <code>user_blocks</code> → <code>user_blocked</code>;
+            <code>account_deletion_requests</code> в <code>pending</code>/<code>completed</code> → <code>account_deletion_*</code>;
+            действующий <code>winback_offers</code> (<code>valid_until &gt; now</code>) → <code>winback_offer_active</code>;
+            активный временный бан (<code>temporary_squad_bans.restored_at IS NULL</code>) → <code>temporary_squad_ban_active</code>;
+            активный grace-доступ (<code>grace_access_grants.restored_at IS NULL</code>) → <code>grace_access_active</code>;
+            <code>free_tier_access.on_free = true</code> → <code>free_tier_on_free</code> (в режиме <code>expired</code>);
+            невалидные ключи/<code>short_uuid</code> → <code>not_restorable</code>.
+          </li>
+          <li><strong>Специальная защита режима <code>free_inactive</code>:</strong>
+            <ul>
+              <li>Признак тарифа — строго <code>external_squad_uuid == free_tier_external_squad_uuid</code> (без регистра). Не задан в <code>system_settings</code> — отказ с кодом <code>2</code>.</li>
+              <li>Только статус <code>ACTIVE</code>. Статус <code>LIMITED</code> пропускается (<code>panel_status_limited</code>): отсутствие трафика вызвано нашим же лимитом бесплатного тарифа!</li>
+              <li>Жёсткий пол <a href="#p12" data-jump-symbol="effective_free_inactive_days"><code>effective_free_inactive_days()</code></a> = <code>max(configured, 30)</code> — опечатка <code>free_tier_inactive_days=1</code> в админке никогда не удалит свежих пользователей.</li>
+              <li><a href="#p12" data-jump-symbol="last_free_activity"><code>last_free_activity()</code></a> берёт <code>max(online_at, first_connected, free_switched_at)</code> — только что переведённый на FREE получает полные 30+ дней.</li>
+              <li>Если панель сбросила трафик (<code>last_traffic_reset_at &gt; last_activity</code>) меньше <code>FREE_RESET_GRACE_DAYS (7)</code> дней назад — пропуск <code>free_traffic_reset_recently</code> (пользователь мог быть <code>LIMITED</code> до сброса).</li>
+              <li>Двухфазное удаление с паузой <code>FREE_SETTLE_SECONDS &ge; 120с</code> и сверкой 6-польного <code>activity_fingerprint()</code>; при любом отклонении или сбое — <code>_reenable()</code>.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2>Уровни 8–10 · Предохранители, идемпотентность и структурированные логи</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Механизм</th><th>Поведение при аномалии / сбое</th><th>Идемпотентность при повторном запуске</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Сбой между <code>COMMIT</code> архива и <code>DeleteUser</code></strong></td>
+                <td>Архив остаётся открытым (<code>restored_at IS NULL</code>), подписка всё ещё в панели.</td>
+                <td>Следующий запуск находит открытый архив, проверяет <code>user_id</code> и <code>same_credentials()</code>, переиспользует его (<code>archive_reused += 1</code>) и доводит удаление до конца.</td>
+              </tr>
+              <tr>
+                <td><strong>Отмена под блокировкой до <code>DeleteUser</code></strong></td>
+                <td>Подписка жива (оплатил / строка занята / появился тег).</td>
+                <td>Архив <em>этого</em> запуска закрывается (<code>rw-cleaner:aborted</code>), чтобы рядом с живой подпиской не висел устаревший открытый архив. Переиспользованный архив и <code>gone_from_panel</code> не закрываются.</td>
+              </tr>
+              <tr>
+                <td><strong><code>DeleteUser</code> прошёл, но ответ потерян</strong></td>
+                <td><code>_mark_uncertain</code> + опрос <code>_confirm()</code> под блокировкой <code>users</code>.</td>
+                <td>Если перечитывание увидело отсутствие подписки → <code>confirmed_by=reread</code>, запись снята; если процесс упал раньше — следующий запуск увидит <code>GONE</code>, не будет создавать дубликат архива и снимет запись после карантина.</td>
+              </tr>
+              <tr>
+                <td><strong>Жёсткое падение в фазе 1 (<code>free_inactive</code>)</strong></td>
+                <td>Подписка осталась <code>DISABLED</code>, запись в <code>entries</code> (или <code>pending</code> в <code>uncertain</code>).</td>
+                <td>Любой следующий запуск с <code>--execute</code> первым делом включает обратно <code>entries</code> и перепроверяет <code>pending</code>/<code>uncertain</code>, не трогая новых кандидатов, пока не снята неопределённость.</td>
+              </tr>
+              <tr>
+                <td><strong>Структурированные логи и гигиена секретов</strong></td>
+                <td>Формат <a href="#p12" data-jump-symbol="kv"><code>kv(**fields)</code></a> в <code>log/rw-cleaner.log</code> + stdout и 21-колоночный CSV (<a href="#p12" data-jump-symbol="write_report"><code>write_report</code></a>).</td>
+                <td>Логируются <code>candidate</code>, <code>dry-run candidate</code>, <code>archived</code>, <code>disabled (phase 1)</code>, <code>re-enabled</code>, <code>deleted ... confirmed_by=</code>, <code>write-ahead record ...</code>, <code>rw cleaner finished</code>, <code>skip reasons</code>. Секреты (<code>short_uuid</code>, ключи, токены) конструктивно исключены из <code>PanelSnapshot</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ================================================================= -->
+      <!-- PAGE 07: LOCAL DEV, IDE & DEBUGGING                               -->
+      <!-- ================================================================= -->
+      <article class="page" id="p07" hidden>
+        <div class="page-meta">
+          <span class="tag gold">Часть III · Рабочий цикл</span>
+          <span class="tag">VS Code · Zed · .venv · Логи · Отладка</span>
+        </div>
+        <h1 tabindex="-1">Локальный запуск, IDE и отладка</h1>
+        <p class="lead">
+          Как поднять локальное Python-окружение (своего <code>.venv</code> в репозитории изначально нет), подключить
+          отладчик VS Code или Zed, безопасно прогнать dry-run и разобрать структурированные логи и CSV-отчёт.
+        </p>
+
+        <h2>1. Подготовка локального окружения (<code>.venv</code> и <code>proto</code>)</h2>
+        <div class="code-block">
+          <div class="code-head"><span>Создание .venv на Python 3.12 с запиненными зависимостями</span><button type="button" class="code-copy">Копировать</button></div>
+          <pre><code>cd /Users/apugachev/Work/projects/monkeyislandvpn/monkey-island-rw-cleaner
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip setuptools
+pip install -r requirements-dev.txt
+
+# Проверка импортов и тестов сразу после установки
+pytest -q
+
+# Если менялся proto/rwmanager.proto — перегенерация стабов (обязательно вместе с соседними сервисами!)
+./makepb.sh</code></pre>
+        </div>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">Локальная дев-БД <code>127.0.0.1:5432</code> — эталон Alembic!</div>
+          <p>
+            Локальный PostgreSQL на порту <code>5432</code> используется скриптом <code>alembic revision --autogenerate</code>.
+            Не применяй к нему ручные <code>ALTER/DROP</code> и не указывай его в <code>RW_CLEANER_TEST_PG_URL</code> (это даже
+            запрещено автотестом <code>test_pg_test_example_never_points_at_local_dev_db</code>). Для PG-экспериментов
+            поднимай одноразовый Docker-контейнер на порту <code>55439</code>.
+          </p>
+        </div>
+
+        <h2>2. Запуск dry-run и отладка в VS Code / Zed</h2>
+        <div class="code-block">
+          <div class="code-head"><span>Локальный dry-run (БД открывается в postgresql_readonly=True)</span><button type="button" class="code-copy">Копировать</button></div>
+          <pre><code>export DATABASE_URL="postgresql+psycopg2://USER:PASSWORD@HOST:5432/DB"
+export RWMS_HOST="127.0.0.1"
+export RWMS_PORT="50052"
+
+# Полный обзор кандидатов без каких-либо записей и изменений
+.venv/bin/python main.py --full-scan --report-path report/local-dry.csv
+
+# Проверка одного конкретного пользователя (allowlist)
+.venv/bin/python main.py --username-allowlist my_test_user --full-scan</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-head"><span>.vscode/launch.json · Профили отладки dry-run и pytest (для локальной настройки, не коммитить секреты)</span><button type="button" class="code-copy">Копировать</button></div>
+          <pre><code>{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "RW Cleaner: Dry-Run (--full-scan)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "args": ["--full-scan", "--mode", "expired", "--tier", "never_connected"],
+      "envFile": "${workspaceFolder}/.env",
+      "justMyCode": false
+    },
+    {
+      "name": "RW Cleaner: Pytest current file",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-vv", "-s", "${file}"],
+      "justMyCode": false
+    }
+  ]
+}</code></pre>
+        </div>
+
+        <p>
+          <strong>Zed:</strong> открой корень репозитория, укажи интерпретатор <code>.venv/bin/python</code> для Pyright/Basedpyright
+          (LSP подхватит <code>rw_cleaner/</code>, <code>common/</code> и <code>proto/rwmanager_pb2.pyi</code>). Самый удобный способ
+          отлаживать гонки и отказы — ставить точки останова прямо в <code>tests/test_cleaner_run.py</code> или
+          <code>tests/test_write_ahead.py</code> с поддельным <code>FakeRwms</code>, где можно пошагово пройти и <code>_confirm()</code>,
+          и <code>HardKill</code> без живой панели.
+        </p>
+
+        <h2>3. Чтение структурированных логов и CSV-отчётов</h2>
+        <div class="code-block">
+          <div class="code-head"><span>Анализ log/rw-cleaner.log и сводка причин из CSV-отчёта</span><button type="button" class="code-copy">Копировать</button></div>
+          <pre><code># Ключевые события последнего запуска
+grep -E "rw cleaner (started|finished)|AUTO-STOP|CRITICAL|skip reasons|UNCERTAIN" log/rw-cleaner.log | tail -n 40
+
+# Сводка (decision, reason, action) по свежему CSV-отчёту
+python3 -c "
+import csv, collections, glob
+path = sorted(glob.glob('report/rw-cleaner-*.csv'))[-1]
+c = collections.Counter((r['decision'], r['reason'], r['action']) for r in csv.DictReader(open(path)))
+print('Report:', path)
+for k, v in c.most_common():
+    print(f'{v:6d}  {k[0]:9s}  {k[1]:34s}  {k[2]}')
+"</code></pre>
+        </div>
+
+        <h2>4. Частые проблемы при локальном запуске</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Симптом</th><th>Причина</th><th>Решение</th></tr></thead>
+            <tbody>
+              <tr><td><code>Missing required settings: DATABASE_URL, RWMS_HOST, RWMS_PORT</code></td><td>Не экспортированы обязательные env (код <code>2</code>).</td><td>Заполни env или передай <code>--database-url</code>, <code>--rwms-host</code>, <code>--rwms-port</code>.</td></tr>
+              <tr><td><code>RuntimeError: rw-cleaner lock requires PostgreSQL</code></td><td>Попытка запустить <code>run_from_config()</code> с <code>sqlite://</code>.</td><td><code>AdvisoryLock</code> работает только с PostgreSQL; на SQLite запускай через класс <code>Cleaner</code> в pytest.</td></tr>
+              <tr><td><code>AUTO-STOP: payment_schema_unreadable</code> (код <code>4</code>)</td><td>В БД отсутствует одна из 14 таблиц/колонок <code>PAYMENT_FACT_MODELS</code>.</td><td>Посмотри список <code>tables=...</code> в CRITICAL-логе; примени миграции через бота (в <code>rw-cleaner</code> Alembic не запускать).</td></tr>
+              <tr><td><code>ModuleNotFoundError: No module named 'common'</code></td><td>Запуск не из корня репо или не инициализирован submodule <code>common</code>.</td><td>Проверь <code>git submodule update --init</code> и запускай из корня репозитория.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ================================================================= -->
+      <!-- PAGE 08: TESTING & QUALITY GATES                                  -->
+      <!-- ================================================================= -->
+      <article class="page" id="p08" hidden>
+        <div class="page-meta">
+          <span class="tag gold">Часть III · Рабочий цикл</span>
+          <span class="tag ok"><span id="stat-test-cases">272</span> теста в <span id="stat-test-files">16</span> файлах</span>
+        </div>
+        <h1 tabindex="-1">Тестирование и проверки качества</h1>
+        <p class="lead">
+          Тестовая база <code>rw-cleaner</code> покрывает каждый инвариант безопасности: от чистых правил отбора и всех 6
+          платёжных шлюзов до гонок под <code>FOR UPDATE NOWAIT</code>, потери ответов gRPC, <code>SIGKILL</code> во время
+          мутации и проверки серверных shell-скриптов.
+        </p>
+
+        <h2>Команды запуска тестов и линтеров</h2>
+        <div class="code-block">
+          <div class="code-head"><span>Полный прогон unit/integration (SQLite), линтеры Python и Shell</span><button type="button" class="code-copy">Копировать</button></div>
+          <pre><code># 1. Быстрый полный набор на SQLite в памяти (~260+ тестов; PG-модуль пропустится без env)
+pytest -q
+
+# 2. Точечный запуск критичных групп
+pytest -vv tests/test_rules.py tests/test_stars.py tests/test_cashera.py
+pytest -vv tests/test_two_phase_and_uncertain.py tests/test_uncertain_records.py tests/test_write_ahead.py
+
+# 3. Интеграция на настоящем одноразовом PostgreSQL (НИКОГДА не 127.0.0.1:5432!)
+docker run -d --rm --name rwc-test-pg \
+  -e POSTGRES_USER=ykr -e POSTGRES_PASSWORD=ykr -e POSTGRES_DB=ykrtest \
+  -p 127.0.0.1:55439:5432 postgres:16-alpine
+RW_CLEANER_TEST_PG_URL="postgresql+psycopg2://ykr:ykr@127.0.0.1:55439/ykrtest" \
+  pytest -vv tests/test_postgres_payment_facts.py
+docker stop rwc-test-pg
+
+# 4. Линтеры (обязательно перед сдачей по правилу владельца)
+ruff check main.py rw_cleaner tests
+shellcheck docker/*.sh docs/guide/rebuild-docs.sh</code></pre>
+        </div>
+
+        <h2>Структура каталога <code>tests/</code></h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Файл</th><th>Что тестирует</th></tr></thead>
+            <tbody>
+              <tr><td><code>tests/conftest.py</code></td><td>Фикстуры SQLite in-memory с <code>StaticPool</code>, <code>PRAGMA foreign_keys=ON</code>, <code>Base.metadata.create_all</code> и автогенератор ID для <code>SubscriptionArchive</code>.</td></tr>
+              <tr><td><code>tests/helpers.py</code></td><td>Маппинг <code>JSONB→JSON</code> для SQLite, конструктор <code>panel_user()</code>, <code>secrets_of()</code> и программируемый <code>FakeRwms</code> (курсор, <code>stuck_cursor</code>, <code>delete_results</code>: <code>None</code>/<code>False</code>/<code>"lost"</code>/<code>("late", n)</code>, хуки <code>on_strict</code>/<code>on_delete</code>/<code>on_update</code>).</td></tr>
+              <tr><td><code>tests/test_rules.py</code></td><td>Все правила <code>decide_expired</code> и <code>decide_free_inactive</code>, вложенность ступеней, <code>owner_tagged</code>, пол 30 дней, <code>FREE_RESET_GRACE_DAYS</code>, факты ЮKassa/WATA/ban/grace и охранный тест <code>test_every_payment_table_is_a_fact</code>.</td></tr>
+              <tr><td><code>tests/test_cleaner_run.py</code></td><td>Полный прогон <code>Cleaner</code>: dry-run (0 записей), архив до удаления, изменение только <code>subscription_archives</code>, <code>open_archive_mismatch</code>, <code>FOR UPDATE NOWAIT</code> (<code>55P03</code>), <code>rw-cleaner:aborted</code>, предохранители долей и <code>max_free_candidate_ratio</code>, утечка секретов.</td></tr>
+              <tr><td><code>tests/test_two_phase_and_uncertain.py</code></td><td>Двухфазное удаление <code>free_inactive</code> (<code>HookSleeps</code>), обнаружение активности за паузу (включая под блокировкой), <code>_confirm</code> под блокировкой (<code>LockRecorder</code>), ограничение по wall-clock (<code>monotonic</code>), recovery после жёсткого падения, <code>flock</code>.</td></tr>
+              <tr><td><code>tests/test_uncertain_records.py</code></td><td>Сохранение <code>uncertain</code> до <code>_confirm</code>, запоздавший <code>DISABLE</code> у оплатившего, <code>DISABLED_SOFT</code> (<code>autopay_allow=false</code>), <code>DELETE</code> с/без архива, карантин 24ч, запрет новых мутаций, <code>--clear-uncertain</code>, чтение v1.</td></tr>
+              <tr><td><code>tests/test_write_ahead.py</code></td><td>WAL-запись <code>pending</code> на диске до RPC, <code>CancelledError</code> / <code>KeyboardInterrupt</code> / <code>HardKill</code> во время <code>DeleteUser</code> и <code>UpdateUser(DISABLED)</code>, сбой <code>confirm_disable</code> / <code>remove_uncertain</code>, чтение v2.</td></tr>
+              <tr><td><code>tests/test_cloudpayments.py</code>, <code>test_payanyway.py</code>, <code>test_cashera.py</code>, <code>test_stars.py</code>, <code>test_bot_invoice_activity.py</code></td><td>Изолированное покрытие всех платёжных шлюзов: возвраты/chargeback = «платил», незавершённые операции, <code>paw_money_moved_unrecorded</code>, счета <code>create_invoice_*</code>, fail-closed при дропе любой таблицы, защита токенов от логов.</td></tr>
+              <tr><td><code>tests/test_postgres_payment_facts.py</code></td><td>Реальный PostgreSQL (временная схема <code>rwc_&lt;hex&gt;</code> с <code>DROP SCHEMA CASCADE</code>): проверка <code>rollback</code> после ошибки таблицы, <code>EXISTS</code> по 3 таблицам цепочек, Stars, WATA/YK/CP возвраты, <code>server_default</code> у <code>EventLog</code>.</td></tr>
+              <tr><td><code>tests/test_config_lock_panel.py</code></td><td><code>parse_args</code> (безопасные дефолты, запрет <code>EXECUTE=true</code>, отказ <code>--include-orphans</code>, границы), <code>AdvisoryLock</code> (мок PG + отказ на SQLite), <code>PanelSnapshot</code> без секретов и <code>activity_fingerprint()</code>.</td></tr>
+              <tr><td><code>tests/test_docker_scripts.py</code></td><td>Тестирование <code>docker/run.sh</code> через фейковый бинарник <code>docker</code> (блокировка <code>--execute</code> без <code>RW_CLEANER_ALLOW_EXECUTE=yes</code>, расшифровка кода 4), <code>.dockerignore</code> и <code>docker-compose.yml</code>.</td></tr>
+              <tr><td><code>tests/test_readme_cloudpayments_rollout.py</code></td><td>Контрактный тест <code>README.md</code>: SHA-256 проверка байт-в-байт идентичности абзаца выката CloudPayments между всеми сервисами и запрет <code>127.0.0.1:5432</code> в примерах PG-тестов.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Два реальных паттерна тестов из репозитория</h2>
+        <div class="code-block">
+          <div class="code-head"><span>tests/test_rules.py · Архитектурный охранный тест всех платёжных таблиц common</span><button type="button" class="code-copy">Копировать</button></div>
+          <pre><code>NOT_PAYMENT_FACT_TABLES = frozenset({"tariff_payment_options", "stars_tariffs"})
+
+def _looks_like_payment_table(name: str) -&gt; bool:
+    return any(part in name for part in ("pay", "wata", "recurrent", "invoice", "stars_"))
+
+def test_every_payment_table_is_a_fact():
+    from common.models.db import Base
+    from rw_cleaner.rules import PAYMENT_FACT_MODELS
+
+    facts = {model.__tablename__ for model in PAYMENT_FACT_MODELS}
+    payment_like = {
+        name for name in Base.metadata.tables
+        if _looks_like_payment_table(name) and name not in NOT_PAYMENT_FACT_TABLES
+    }
+    assert payment_like &lt;= facts, sorted(payment_like - facts)</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-head"><span>tests/test_write_ahead.py · Моделирование SIGKILL (HardKill) прямо во время DeleteUser</span><button type="button" class="code-copy">Копировать</button></div>
+          <pre><code>def test_hard_crash_during_delete_leaves_pending_treated_as_uncertain(
+    tmp_path, session_factory, caplog
+):
+    rwms = FakeRwms()
+    seed(session_factory, rwms, "u1")
+    seed(session_factory, rwms, "u2")
+    cleaner = new_cleaner(make_config(tmp_path, execute=True), session_factory, rwms)
+    snapshot = {}
+
+    def on_delete(name):
+        snapshot["text"] = state_file(tmp_path).read_text()  # состояние на момент RPC
+        rwms.users.pop(name)  # запрос дошёл до панели
+        raise HardKill()
+
+    rwms.on_delete = on_delete
+    with pytest.raises(HardKill):
+        asyncio.run(cleaner.run())
+    restore(tmp_path, snapshot)  # имитация SIGKILL: после RPC на диск ничего не дописано
+    assert records(tmp_path) == [("delete", "u1", "pending")]</code></pre>
+        </div>
+
+        <h3>Ключевые охранные и контрактные тесты (никогда не ослаблять!)</h3>
+        <ul>
+          <li><code>test_every_payment_table_is_a_fact</code> — не даёт выкатить новый платёжный шлюз в <code>common</code> без защиты в <code>rw-cleaner</code>.</li>
+          <li><code>test_snapshot_has_no_secret_fields</code>, <code>test_no_secrets_in_logs_or_report</code>, <code>test_no_secrets_in_two_phase_logs_or_state</code>, <code>test_cp_token_never_reaches_logs_or_report</code> — контроль утечки секретов.</li>
+          <li><code>test_lock_query_is_for_update_nowait</code> и <code>test_late_delete_is_awaited_under_the_lock</code> — контроль пессимистичной блокировки.</li>
+          <li><code>test_execute_blocked_without_explicit_permission</code> и <code>test_dockerignore_keeps_secrets_and_tests_out_of_image</code> — контроль деплойной обвязки.</li>
+          <li><code>test_rollout_block_is_byte_identical_across_services</code> — синхронность процедуры выката/отката CloudPayments во всех репозиториях.</li>
+        </ul>
+      </article>
+
+      <!-- ================================================================= -->
+      <!-- PAGE 09: BUILD, DEPLOY & OPERATIONS RUNBOOK                       -->
+      <!-- ================================================================= -->
+      <article class="page" id="p09" hidden>
+        <div class="page-meta">
+          <span class="tag gold">Часть III · Рабочий цикл</span>
+          <span class="tag danger">Деплой на mi.fornex.app · Runbook инцидентов</span>
+        </div>
+        <h1 tabindex="-1">Сборка, деплой и Runbook эксплуатации</h1>
+        <p class="lead">
+          Сервис работает на <code>mi.fornex.app</code> в <code>/srv/monkey-island/rw-cleaner</code> как одноразовый контейнер
+          (<code>docker compose run --rm</code>, <code>restart: "no"</code>, <code>network_mode: host</code>, <code>stop_grace_period: 5m</code>).
+          Каталоги <code>./log</code> и <code>./report</code> примонтированы с хоста — они хранят историю отчётов и критически важный WAL-файл.
+        </p>
+
+        <h2>Сборка и выкатка образа (<code>docker/deploy.sh</code>)</h2>
+        <div class="code-block">
+          <div class="code-head"><span>Локальная сборка linux/amd64 и докачиваемая выкатка на mi.fornex.app</span><button type="button" class="code-copy">Копировать</button></div>
+          <pre><code>cd /Users/apugachev/Work/projects/monkeyislandvpn/monkey-island-rw-cleaner
+
+# Полная выкатка: docker buildx (linux/amd64) → tar → rsync --partial → sha256sum → .bak → docker load
+./docker/deploy.sh
+
+# Если tar уже собран (docker/monkey-island-rw-cleaner-amd64.tar)
+./docker/deploy.sh --skip-build
+
+# На сервере (первый раз): скопировать .env.example в .env и заполнить DATABASE_URL / RWMS_*
+ssh mi.fornex.app "cd /srv/monkey-island/rw-cleaner &amp;&amp; ls -la"</code></pre>
+        </div>
+
+        <p>
+          <strong>Как устроен <code>deploy.sh</code>:</strong> никогда не перезаписывает серверный <code>.env</code>; синхронизирует
+          <code>docker-compose.yml</code>, <code>run.sh</code>, <code>logs.sh</code>, <code>.env.example</code>; заливает tar-образ
+          докачиваемо (до 30 попыток <code>rsync --partial --append-verify</code>) во временный <code>*.new</code>; сверяет
+          <code>sha256</code>; ротирует предыдущий tar в единственный <code>*.bak</code> и выполняет <code>docker load</code>.
+          Никакого автозапуска чистки при деплое нет.
+        </p>
+
+        <h2>Чеклист безопасной выкатки и запуска на проде</h2>
+        <ol class="steps">
+          <li><strong>Предусловия и гейты шлюзов:</strong> все соседние сервисы поддерживают восстановление из <code>subscription_archives</code>; миграции <code>subscription_archives</code>, <code>free_tier_access</code>, CloudPayments (<code>e07e3968ff54</code>), PayAnyWay, Cashera и Stars применены ботом; свежие бэкапы основной БД и панели Remnawave готовы.</li>
+          <li><strong>Dry-run на проде:</strong> <code>./run.sh --full-scan</code> (или <code>--mode free_inactive --full-scan</code>). Изучить <code>./logs.sh</code> и свежий CSV в <code>report/</code> — выборочно сверить кандидатов в панели и админке, проверить <code>owner_tagged</code>, <code>expire_mismatch</code>, <code>not_restorable</code> и фактическую долю кандидатов.</li>
+          <li><strong>Канарейка на своих аккаунтах:</strong> <code>RW_CLEANER_ALLOW_EXECUTE=yes ./run.sh --username-allowlist user_a,user_b --execute --max-deletions 2</code>. Проверить запись в <code>subscription_archives</code>, удаление из панели, затем продлить тестовый аккаунт и убедиться, что подписка вернулась с <strong>той же ссылкой</strong>, конфиг в клиенте работает и в архиве заполнен <code>restored_at</code>.</li>
+          <li><strong>Ступени по очереди:</strong> <code>never_connected</code> → <code>never_paid</code> → <code>all</code>. Начинать с <code>--max-deletions 5..10</code>, затем <code>25</code>.</li>
+          <li><strong>Лимит удалений в сутки (~5% панели):</strong> скрипт бэкапа панели (<code>monkey-island-devops/servers/mi.fornex.rwp/backup-and-upload-s3.sh</code>, каждые 2 ч) отвергает дамп, если он меньше <strong>70%</strong> предыдущего удачного. После каждого <code>--execute</code> убедиться, что следующий S3-бэкап панели прошёл успешно.</li>
+          <li><strong>Правило отката:</strong> откатывать на <code>*.tar.bak</code> допустимо <strong>ТОЛЬКО в dry-run</strong>. Как только в БД появилась хоть одна оплата нового шлюза (CP / PayAnyWay / Cashera / Stars), запускать старый образ без поддержки этого шлюза с <code>--execute</code> <strong>категорически запрещено</strong> — откат только вперёд!</li>
+        </ol>
+
+        <h2>Runbook инцидентов: Симптом → Где смотреть → Что делать</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Симптом / Exit code</th><th>Где смотреть</th><th>Действия оператора</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Код 1</strong> · <code>open_archive_mismatch</code></td>
+                <td><code>grep archive_mismatch log/rw-cleaner.log</code> + колонка <code>archive_id</code> в CSV</td>
+                <td>Сравнить открытую строку <code>subscription_archives</code> с живой подпиской в панели. Если архив устарел (ключи перевыпускались вручную), разобрать вручную — повторные запуски будут пропускать этого пользователя без остановки партии.</td>
+              </tr>
+              <tr>
+                <td><strong>Код 1</strong> · <code>state_write_failed</code></td>
+                <td><code>df -h /srv/monkey-island/rw-cleaner/report</code>, права на <code>report/</code></td>
+                <td>Упреждающая запись не записалась, RPC в панель не уходил. Освободить место/починить права и повторить запуск.</td>
+              </tr>
+              <tr>
+                <td><strong>Код 2</strong> · <code>free_squad_not_configured</code> или блок <code>run.sh</code></td>
+                <td>stderr <code>run.sh</code>, таблица <code>system_settings</code></td>
+                <td>Проверить <code>RW_CLEANER_ALLOW_EXECUTE=yes</code> (для <code>--execute</code>) или задать <code>free_tier_external_squad_uuid</code> в админке перед запуском <code>free_inactive</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Код 3</strong> · <code>EXIT_LOCKED</code></td>
+                <td><code>docker ps</code>, <code>pg_locks</code> (<code>objid</code> / <code>ADVISORY_LOCK_KEY</code>), <code>report/*.lock</code></td>
+                <td>Уже идёт другой проход <code>rw-cleaner</code>. Дождаться завершения (не убивать <code>SIGKILL</code> — дай отработать <code>stop_grace_period</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Код 4</strong> · <code>payment_schema_unreadable</code></td>
+                <td>CRITICAL в <code>log/rw-cleaner.log</code> (<code>tables=...</code>)</td>
+                <td>Миграция платёжных таблиц не применена (или права БД урезаны). Запустить бота, чтобы он применил Alembic-миграцию; ничего не удалять до устранения.</td>
+              </tr>
+              <tr>
+                <td><strong>Код 4</strong> · <code>orphan_ratio</code> / <code>candidate_ratio</code> / <code>consecutive_failures</code></td>
+                <td><code>AUTO-STOP</code> в логе + CSV-отчёт</td>
+                <td><code>orphan_ratio</code>: проверить, что <code>DATABASE_URL</code> и <code>RWMS_HOST</code> от одной среды! <code>candidate_ratio</code>: проверить CSV и при обоснованно высокой доле скорректировать <code>MAX_CANDIDATE_RATIO</code> / <code>MAX_FREE_CANDIDATE_RATIO</code>. <code>consecutive_failures</code>: проверить здоровье RWMS/панели.</td>
+              </tr>
+              <tr>
+                <td><strong>Код 5</strong> · <code>panel_scan_failed</code></td>
+                <td><code>log/rw-cleaner.log</code> и логи RWMS</td>
+                <td>Обрыв или таймаут <code>StreamUsers</code>. Ничего не удалялось. Проверить RWMS и повторить позже (или увеличить <code>STREAM_TIMEOUT_SECONDS</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Код 6</strong> · <code>delete_uncertain</code> / <code>disable_uncertain</code> / <code>uncertain_pending</code></td>
+                <td><code>cat report/rw-cleaner-free-disabled.json</code> и CRITICAL в логе</td>
+                <td>Проверить статус подписки в Remnawave и <code>users.expire_at</code> в БД. Если <code>DELETE</code> дошёл у активного пользователя с открытым архивом — убедиться, что <code>user-notify</code> heal восстановил подписку (без архива — восстановить вручную). После разбора либо ждать 24ч карантин (повторяя запуск — он сам перепроверит и включит запоздавший <code>DISABLE</code>), либо снять вручную: <code>RW_CLEANER_ALLOW_EXECUTE=yes ./run.sh --execute --clear-uncertain &lt;panel_uuid&gt;</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Код 6</strong> · <code>last_observed=DISABLED_SOFT</code></td>
+                <td><code>event_logs</code> по <code>user_id</code></td>
+                <td>Найти событие <code>autopay_stopped_by_admin</code> с <code>payload.action=subscription_disabled</code>. <strong>Есть</strong> → отключил админ, оставить <code>DISABLED</code> и снять запись через <code>--clear-uncertain</code>. <strong>Нет</strong> → скорее всего наш запоздавший <code>DISABLE</code> после обычной отмены автоплатежа → включить подписку <code>ACTIVE</code> в панели (следующий запуск снимет запись после карантина).</td>
+              </tr>
+              <tr>
+                <td><strong>Код 6</strong> · <code>state_unreadable</code> / <code>pending_reenable_failed</code></td>
+                <td><code>report/rw-cleaner-free-disabled.json</code>, RWMS</td>
+                <td>Не удалять файл вслепую! Восстановить JSON из бэкапа или проверить в панели все подписки из <code>entries</code>, убедиться, что они не застряли в <code>DISABLED</code>, починить связь с RWMS и перезапустить.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ================================================================= -->
+      <!-- PAGE 10: HANDS-ON PRACTICE & ONBOARDING CHECKLIST                 -->
+      <!-- ================================================================= -->
+      <article class="page" id="p10" hidden>
+        <div class="page-meta">
+          <span class="tag gold">Часть IV · Практикум</span>
+          <span class="tag ok">Прогресс сохраняется локально</span>
+        </div>
+        <h1 tabindex="-1">Маршрут погружения и практические задания</h1>
+        <p class="lead">
+          Отмечай пройденные шаги в чеклисте и выполни 5 коротких боевых упражнений в отдельной git-ветке
+          <code>learn/NN</code> (строго локально, на тестах и без боевого <code>--execute</code>).
+        </p>
+
+        <h2>Чеклист погружения в кодовую базу</h2>
+        <ul class="checklist">
+          <li>
+            <input type="checkbox" id="chk-1" data-check="rwc-01">
+            <label for="chk-1"><strong>Поднять <code>.venv</code> и прогнать <code>pytest -q</code></strong> — убедиться, что все локальные тесты зелёные (<code>272</code> кейса с учётом PG или весь SQLite-набор).</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk-2" data-check="rwc-02">
+            <label for="chk-2"><strong>Прочитать <code>rw_cleaner/panel.py</code> и <code>rw_cleaner/report.py</code> целиком</strong> — убедиться, где обрезаются секреты и как формируется <code>activity_fingerprint()</code>.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk-3" data-check="rwc-03">
+            <label for="chk-3"><strong>Разобрать все 14 таблиц <code>PAYMENT_FACT_MODELS</code> в <code>rw_cleaner/rules.py</code></strong> — особенно <code>stars_activity</code>, <code>stars_subscription</code>, <code>cashera_live_clause</code> и <code>paw_money_moved_unrecorded</code>.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk-4" data-check="rwc-04">
+            <label for="chk-4"><strong>Прошагать отладчиком <code>test_delete_happens_inside_the_locked_transaction</code></strong> — увидеть порядок <code>commit(archive) → lock → strict reread → pending → delete → commit(unlock)</code>.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk-5" data-check="rwc-05">
+            <label for="chk-5"><strong>Прошагать <code>test_two_phase_happy_path</code> и <code>test_activity_during_settle_reenables_and_skips</code></strong> — проследить <code>entries</code>, <code>FREE_SETTLE_SECONDS</code> и <code>_reenable()</code>.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk-6" data-check="rwc-06">
+            <label for="chk-6"><strong>Прошагать <code>test_hard_crash_during_delete_leaves_pending_treated_as_uncertain</code> и <code>test_late_disable_with_soft_admin_disable_is_left_for_operator</code></strong> — понять WAL-восстановление и ручное решение <code>DISABLED_SOFT</code>.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk-7" data-check="rwc-07">
+            <label for="chk-7"><strong>Прогнать PG-тесты в одноразовом Docker-контейнере (<code>55439</code>)</strong> — убедиться, что <code>test_postgres_payment_facts.py</code> полностью зелёный.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk-8" data-check="rwc-08">
+            <label for="chk-8"><strong>Изучить <code>docker/run.sh</code>, <code>docker/deploy.sh</code> и <code>common/subscription_archive.py</code></strong> — запомнить гейт <code>RW_CLEANER_ALLOW_EXECUTE=yes</code> и правило «откат на старый образ только в dry-run».</label>
+          </li>
+        </ul>
+
+        <h2>5 безопасных практических заданий (ветка <code>learn/NN</code>)</h2>
+
+        <div class="card" style="margin-bottom:14px">
+          <h4>Задание 1 · Добавление нового правила пропуска и проверка чистоты домена</h4>
+          <p style="font-size:14px">В ветке <code>learn/01</code> найди в <code>rw_cleaner/rules.py</code> точку, где проверяется <code>owner_tagged</code>. Напиши параметризованный тест в <code>tests/test_rules.py</code>, доказывающий, что подписка с тегом из одних табуляций <code>"\t"</code> пропускается с <code>owner_tagged</code> даже на <code>TIER_ALL</code>, и проверь, попадает ли <code>tag</code> в <code>notes</code> у обычной подписки без тега.</p>
+          <details class="hint">
+            <summary>Подсказка 1 · Где находится проверка тега?</summary>
+            <div class="hint-body">Смотри вспомогательную функцию <code>_identity_skip()</code> в <code>rw_cleaner/rules.py</code>: она проверяет <code>if panel.tag:</code> без <code>.strip()</code>, поэтому любой непустой тег (включая пробелы и <code>\t</code>) немедленно возвращает <code>REASON_OWNER_TAGGED</code>.</div>
+          </details>
+          <details class="hint">
+            <summary>Подсказка 2 · Команда проверки</summary>
+            <div class="hint-body"><code>pytest -vv tests/test_rules.py -k owner_tag</code></div>
+          </details>
+        </div>
+
+        <div class="card" style="margin-bottom:14px">
+          <h4>Задание 2 · Трассировка гонки «оплата пришла после архива, до блокировки <code>users</code>»</h4>
+          <p style="font-size:14px">Найди в <code>tests/test_cleaner_run.py</code> тест <code>test_extension_committed_before_the_lock_prevents_deletion</code> и объясни (и проверь в отладчике), почему в этом сценарии созданный архив закрывается с <code>restored_by="rw-cleaner:aborted"</code>, а в тесте <code>test_reused_archive_is_never_closed_on_abort</code> — НЕ закрывается.</p>
+          <details class="hint">
+            <summary>Подсказка 1 · Ключевой флаг</summary>
+            <div class="hint-body">Смотри условие в <code>Cleaner._delete_under_lock()</code>: <code>if not reused and reason not in KEEP_ARCHIVE_OPEN_REASONS: self._close_aborted_archive(...)</code>. Архив прошлого запуска (<code>reused=True</code>) принадлежит не текущей попытке, поэтому его не трогают.</div>
+          </details>
+        </div>
+
+        <div class="card" style="margin-bottom:14px">
+          <h4>Задание 3 · Симуляция потери ответа <code>DeleteUser</code> с поздним срабатыванием</h4>
+          <p style="font-size:14px">В ветке <code>learn/03</code> скопируй паттерн <code>test_late_delete_is_awaited_under_the_lock</code> из <code>tests/test_two_phase_and_uncertain.py</code>, выстави <code>rwms.delete_results["u1"] = ("late", 5)</code> и <code>uncertain_confirm_seconds=6.0</code> (<code>rwms_timeout_seconds=3.0</code>). Проверь, какое итоговое состояние окажется в <code>STATE_PATH</code> и какой <code>exit_code</code> вернёт запуск.</p>
+          <details class="hint">
+            <summary>Подсказка 1 · Сколько попыток сделает <code>_confirm</code>?</summary>
+            <div class="hint-body"><code>confirm_bound = max(6.0, 2 * 3.0) = 6.0</code>, шаг опроса <code>DELETE_CONFIRM_POLL_SECONDS = 2.0</code>, значит <code>max_attempts = ceil(6 / 2) = 3</code>. Удаление на 5-м перечитывании не успеет подтвердиться в окне → <code>EXIT_UNCERTAIN (6)</code> и запись <code>state="uncertain"</code> в файле.</div>
+          </details>
+        </div>
+
+        <div class="card" style="margin-bottom:14px">
+          <h4>Задание 4 · Проверка fail-closed при добавлении новой «платёжной» таблицы</h4>
+          <p style="font-size:14px">В ветке <code>learn/04</code> временно убери <code>StarsCharge</code> из кортежа <code>PAYMENT_FACT_MODELS</code> в <code>rw_cleaner/rules.py</code> и запусти <code>pytest tests/test_rules.py tests/test_stars.py</code>. Зафиксируй, какие именно охранные тесты упали и почему, затем откати правку.</p>
+          <details class="hint">
+            <summary>Подсказка 1 · Что должно упасть</summary>
+            <div class="hint-body">Упадут <code>test_every_payment_table_is_a_fact</code> (увидит <code>stars_charges</code> в <code>Base.metadata.tables</code> вне <code>PAYMENT_FACT_MODELS</code>) и <code>test_missing_table_stops_scan_before_rwms[StarsCharge]</code> (т.к. preflight перестал проверять дропнутую таблицу до скана).</div>
+          </details>
+        </div>
+
+        <div class="card" style="margin-bottom:14px">
+          <h4>Задание 5 · Диагностический анализ CSV и <code>STATE_PATH</code> как оператор</h4>
+          <p style="font-size:14px">Напиши однострочник на Python, который читает JSON-файл состояния v3 (созданный тестом <code>test_late_disable_with_soft_admin_disable_is_left_for_operator</code>) и печатает для каждой записи <code>uncertain</code>: <code>op</code>, <code>state</code>, <code>username</code>, <code>panel_uuid</code>, <code>last_observed</code> и готовую команду <code>--clear-uncertain</code>.</p>
+          <details class="hint">
+            <summary>Подсказка 1 · Структура JSON v3</summary>
+            <div class="hint-body"><code>data = json.loads(Path(p).read_text()); [print(r["op"], r["state"], r["username"], r["last_observed"], f"--clear-uncertain {r['panel_uuid']}") for r in data.get("uncertain", [])]</code></div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ================================================================= -->
+      <!-- PAGE 11: HIERARCHY & SERVICE DIAGRAMS (DOXYGEN)                   -->
+      <!-- ================================================================= -->
+      <article class="page" id="p11" hidden>
+        <div class="page-meta">
+          <span class="tag gold">Часть V · Doxygen-справочник</span>
+          <span class="tag info"><span id="stat-hierarchies">4</span> иерархии из codebase.js</span>
+        </div>
+        <h1 tabindex="-1">Диаграммы иерархий, сервисов и структур</h1>
+        <p class="lead">
+          Автоматически сгенерированные диаграммы из индекса <code>data/codebase.js</code>. В сервисе преобладает чистая
+          модульная архитектура без глубокого ООП-наследования, поэтому здесь собраны 4 ключевых узла: gRPC-контракт
+          <code>RwManager</code> (18 RPC), сгенерированный <code>RwManagerServicer</code>, иерархия доменных исключений
+          (<code>ArchiveMismatchError</code>, <code>PanelScanError</code>, <code>StateError</code>) и API класса
+          <code>DisabledState</code> (9 методов работы с WAL и <code>flock</code>).
+        </p>
+
+        <div class="hier-grid">
+          <div class="mod-list" id="hier-list" aria-label="Список иерархий"></div>
+          <div class="mod-detail" id="hier-detail">Загрузка диаграмм...</div>
+        </div>
+      </article>
+
+      <!-- ================================================================= -->
+      <!-- PAGE 12: DOXYGEN SYMBOL CATALOG & REBUILD                         -->
+      <!-- ================================================================= -->
+      <article class="page" id="p12" hidden>
+        <div class="page-meta">
+          <span class="tag gold">Часть V · Doxygen-справочник</span>
+          <span class="tag ok">Оффлайн-поиск по символам и common/</span>
+        </div>
+        <h1 tabindex="-1">Каталог классов, функций и модулей</h1>
+        <p class="lead">
+          Полный индексированный справочник символов репозитория <code>monkey-island-rw-cleaner</code>, gRPC-сообщений
+          <code>proto/rwmanager.proto</code>, переменных окружения и ORM-моделей из подмодуля <code>common/</code>.
+          Клик по карточке раскрывает сигнатуры методов и ссылку <code>vscode://</code> прямо на строку кода.
+        </p>
+
+        <div class="ref-toolbar">
+          <input type="search" id="ref-search" placeholder="Поиск класса, функции, эндпоинта, env или файла..." aria-label="Поиск по справочнику кода">
+          <select id="ref-module" aria-label="Фильтр по модулю"><option value="">Все модули</option></select>
+          <div class="chip-row" id="ref-chips"></div>
+        </div>
+        <div class="ref-stats" id="ref-stats"></div>
+        <div id="ref-list"></div>
+
+        <h2>Как обновить справочник после изменений в коде</h2>
+        <p>
+          После добавления новых функций, правил отбора, ORM-таблиц в <code>common</code>, RPC в <code>proto/rwmanager.proto</code>
+          или тестов пересобери индекс <code>docs/guide/data/codebase.js</code> (скрипт <code>extract_codebase.py</code> парсит
+          Python AST, <code>.proto</code>, тесты и git-метаданные, не требуя сети):
+        </p>
+        <div class="code-block">
+          <div class="code-head"><span>Пересборка Doxygen-индекса (data/codebase.js)</span><button type="button" class="code-copy">Копировать</button></div>
+          <pre><code>cd /Users/apugachev/Work/projects/monkeyislandvpn/monkey-island-rw-cleaner
+./docs/guide/rebuild-docs.sh
+open docs/guide/index.html</code></pre>
+        </div>
+      </article>
+
+      <footer class="page-footer" id="page-footer"></footer>
+    </div>
+  </main>
+
+  <!-- ===================== CHEATSHEET MODAL ===================== -->
+  <dialog class="sheet" id="cheatsheet-dialog" aria-labelledby="cheatsheet-title">
+    <div class="sheet-head">
+      <h2 id="cheatsheet-title">Шпаргалка команд · RW Cleaner</h2>
+      <button type="button" class="btn icon-only" id="close-cheatsheet" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="code-block">
+        <div class="code-head"><span>1. Запуск на сервере (/srv/monkey-island/rw-cleaner)</span><button type="button" class="code-copy">Копировать</button></div>
+        <pre><code># Dry-run (БД только на чтение, панель только на чтение)
+./run.sh --full-scan
+./run.sh --mode free_inactive --full-scan
+
+# Канарейка на своих аккаунтах (двойной замок: RW_CLEANER_ALLOW_EXECUTE=yes + --execute)
+RW_CLEANER_ALLOW_EXECUTE=yes ./run.sh --username-allowlist user_a,user_b --execute --max-deletions 2
+
+# Боевой проход первой ступени / бесплатного тарифа
+RW_CLEANER_ALLOW_EXECUTE=yes ./run.sh --execute --max-deletions 25
+RW_CLEANER_ALLOW_EXECUTE=yes ./run.sh --mode free_inactive --execute
+
+# Ручное снятие записи uncertain (код 6) после разбора
+RW_CLEANER_ALLOW_EXECUTE=yes ./run.sh --execute --clear-uncertain &lt;panel_uuid&gt;</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-head"><span>2. Тесты (SQLite + разовый PostgreSQL) и линтеры</span><button type="button" class="code-copy">Копировать</button></div>
+        <pre><code>pytest -q
+ruff check main.py rw_cleaner tests
+shellcheck docker/*.sh docs/guide/rebuild-docs.sh
+
+# Реальный PostgreSQL на одноразовом порту 55439 (НЕ 5432!)
+docker run -d --rm --name rwc-test-pg -e POSTGRES_USER=ykr -e POSTGRES_PASSWORD=ykr -e POSTGRES_DB=ykrtest -p 127.0.0.1:55439:5432 postgres:16-alpine
+RW_CLEANER_TEST_PG_URL="postgresql+psycopg2://ykr:ykr@127.0.0.1:55439/ykrtest" pytest -vv tests/test_postgres_payment_facts.py
+docker stop rwc-test-pg</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-head"><span>3. Диагностика логов, отчётов и файла состояния WAL</span><button type="button" class="code-copy">Копировать</button></div>
+        <pre><code>./logs.sh                                          # хвост log/rw-cleaner.log + список CSV
+grep -E "CRITICAL|AUTO-STOP|UNCERTAIN|finished" log/rw-cleaner.log | tail -n 30
+cat report/rw-cleaner-free-disabled.json           # текущие entries и pending/uncertain
+ls -lh report/rw-cleaner-*.csv | tail -n 5         # последние CSV-отчёты</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-head"><span>4. Сборка, деплой и обновление Confluence-справочника</span><button type="button" class="code-copy">Копировать</button></div>
+        <pre><code>./docker/deploy.sh                 # buildx amd64 → rsync --partial → sha256 → docker load
+./docker/deploy.sh --skip-build    # залить уже собранный tar
+./docs/guide/rebuild-docs.sh       # пересобрать docs/guide/data/codebase.js</code></pre>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    window.MI_GUIDE_CONFIG = {
+      slug: 'rw_cleaner',
+      storageKey: 'mi_guide_rw_cleaner_progress_v1',
+      modulePageId: 'p03',
+      hierarchyPageId: 'p11',
+      catalogPageId: 'p12',
+      defaultModule: 'rw_cleaner',
+      moduleRoles: {
+        'rw_cleaner': 'Основной пакет очистителя: CLI и оркестратор прохода с блокировками и WAL (cleanup.py), 14 платёжных таблиц и чистые правила отбора (rules.py), несекретный снимок и курсор StreamUsers (panel.py), атомарный файл состояния v3 + flock (state.py), key=value логи и CSV-отчёт (report.py).',
+        'proto': 'Контракт gRPC RwManager (rwmanager.proto) и сгенерированные pb2/pb2_grpc-стабы для StreamUsers, GetUserByUsername, UpdateUser и DeleteUser.',
+        'root': 'Точка входа CLI (main.py), делегирующая выполнение в rw_cleaner.cleanup.main() и возвращающая код выхода 0..6.'
+      }
+    };
+  </script>
+  <script src="data/codebase.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
